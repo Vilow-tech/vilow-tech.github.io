@@ -376,7 +376,7 @@ html:not(.js) .loader{display:none}
 .ftr .lbl{margin-bottom:2.2vw}
 .ftr .c-a{font-size:var(--fs-xs)}
 .ftr .c-a p+p{margin-top:.3em;color:var(--mute)}
-.ftr .c-b{grid-column:7/10}
+.ftr .c-b{grid-column:7/10;padding-right:3.1vw}   /* clear room before Contact; matches the first-line indent */
 .ftr .c-b .indent{--ind:3.1vw}
 .ftr .c-c{grid-column:10/13;justify-self:stretch;text-align:left}
 .ftr dl{display:flex;flex-direction:column;gap:1.05em}
@@ -466,6 +466,7 @@ html:not(.js) .loader{display:none}
   .ftr .c-a{order:3}
   .ftr .lbl{margin-bottom:5vw}
   .ftr .c-b .indent{--ind:10vw}
+  .ftr .c-b{padding-right:0}
 }
 @media (min-width:769px){ .only-m{display:none!important} }
 @media (max-width:768px){ .only-d{display:none!important} }
