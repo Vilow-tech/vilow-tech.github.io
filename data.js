@@ -81,7 +81,7 @@ window.PROJECTS = [
       lt: 'Vaizdo įrašais paremta darbo platforma. Kandidatai įrašo trumpą vaizdo CV užuot jį rašę, o darbdaviai perbraukia žmones užuot skaitę PDF. Ją sukūriau nuo pradžios iki galo per mažiau nei keturis mėnesius: dešimt gyvų interviu, visi srautai, 120 komponentų dizaino sistema ir išleidimas į App Store.'
     },
     link: 'https://www.oftet.com/',
-    cover: { src: 'img/oftet-app/cover.webp', fit: 'phone', bg: '#e7e5fb' },
+    cover: { src: 'img/oftet-app/cover-scene.jpg', fit: 'cover' },   /* rendered from cover.webp, see README */
     images: ['img/oftet-app/home-feed.jpg', 'img/oftet-app/onboarding.jpg', 'img/oftet-app/key-1.jpg', 'img/oftet-app/apply-1.jpg', 'img/oftet-app/discovery.jpg', 'img/oftet-app/design-system-1.jpg', 'img/oftet-app/wireframes-1.jpg', 'img/oftet-app/messages.jpg', 'img/oftet-app/user-flow.jpg']
   },
   {

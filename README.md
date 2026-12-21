@@ -55,6 +55,15 @@ Pirmą kartą atėjus svetainė yra tamsi. Mygtukas viršuje dešinėje, prieš 
 - Mobiliai: meniu panelė iš dešinės su nuosekliai atsirandančiomis nuorodomis.
 - `prefers-reduced-motion` išjungia visas animacijas.
 
+## Oftet programėlės viršelis
+
+`img/oftet-app/cover-scene.jpg` sukurtas iš tavo telefono iškarpos `img/oftet-app/cover.webp`: telefonas guli pasviręs ant mėlynos plokštumos. Scenos šaltinis yra `_src/oftet-cover.html` (aplankų su `_` GitHub Pages neskelbia). Norėdamas perdaryti, pakeisk sceną, paleisk svetainę lokaliai ir:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,800 --force-device-scale-factor=1.75 --screenshot=cover.png "http://localhost:8000/_src/oftet-cover.html"
+sips -s format jpeg -s formatOptions 84 cover.png --out img/oftet-app/cover-scene.jpg
+```
+
 ## Versija
 
 `index.html` prie `style.css`, `data.js` ir `app.js` turi žymę `?v=…`. Pakeitęs kurį nors iš jų, pakeisk žymę visose trijose vietose (pvz. į šiandienos datą). Kitaip lankytojų naršyklė iki 10 min. gali rodyti naują puslapį su senu stiliumi.
