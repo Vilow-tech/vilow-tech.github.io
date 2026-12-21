@@ -5,7 +5,7 @@
 window.SITE = {
   name: 'Vilius Rudelevičius',
   hero: ['Vil', 'ius'],                       // the hero word, split around the image
-  heroImages: ['img/hero/1.jpg', 'img/hero/2.jpg', 'img/hero/3.jpg', 'img/hero/4.jpg'],
+  heroImages: ['img/hero/oftet-app.jpg', 'img/hero/1.jpg', 'img/hero/2.jpg', 'img/hero/3.jpg', 'img/hero/4.jpg'],
   workImages: ['img/title/w1.jpg', 'img/title/w2.jpg', 'img/title/w3.jpg', 'img/title/w4.jpg'],
   archiveImages: ['img/title/a1.jpg', 'img/title/a2.jpg', 'img/title/a3.jpg', 'img/title/a4.jpg'],
   role: { en: 'Product designer', lt: 'Produkto dizaineris' },
