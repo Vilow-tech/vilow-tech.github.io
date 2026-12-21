@@ -570,6 +570,8 @@
   /* ================= static bits ================= */
   setLang(lang);
   $$('[data-mail]').forEach(a => { a.href = mail; });
+  /* CV in the menu: downloads the PDF from data.js (SITE.cv); on phones the menu closes after the tap */
+  $$('[data-cv]').forEach(a => { a.href = S.cv; a.addEventListener('click', () => setMenu(false)); });
   $$('[data-count]').forEach(el => { el.textContent = `(${el.dataset.count === 'work' ? P.length : AR.length})`; });
   $$('.hdr .mi').forEach((el, i) => el.style.setProperty('--d', `${(0.05 + i * 0.06).toFixed(2)}s`));
   /* Frosted pills behind the top bar groups once the page is scrolled (see .is-scrolled in style.css) */
