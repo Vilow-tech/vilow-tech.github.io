@@ -126,11 +126,11 @@
           <p class="hero-tag" data-split>${T(S.heroTag)}</p>
         </section>
         <div class="home-approach">${introRow(ui.approach, tr(S.approach), cta('?about', ui.moreAbout))}</div>
+        ${stack()}
         <section class="sec">
           <div class="sec-head" data-reveal><h2 class="h-xl" data-split>${esc(ui.selected)}</h2>${cta('?work', ui.seeAll)}</div>
           <div class="grid">${sel.map(card).join('')}</div>
         </section>
-        ${stack()}
         ${footer()}
       </div>`;
     },

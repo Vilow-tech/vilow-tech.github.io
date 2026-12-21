@@ -181,7 +181,7 @@ window.PROJECTS = [
 window.SELECTED = ['oftet-app', 'oftet-web', 'palanga', 'payra'];
 
 /* Archive list. project: an id from PROJECTS makes the row a link. */
-/* Tech stack on the home page, under Selected work (taken from the portfolio-motion site).
+/* Tech stack on the home page, above Selected work (taken from the portfolio-motion site).
    Each tool has an inline SVG logo, or `sym`: short text drawn in its place. */
 window.STACK = {
   title: { en: 'Tech stack', lt: 'Įrankiai' },

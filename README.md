@@ -17,7 +17,7 @@ Tada atidaryk http://localhost:8000
 | Visi tekstai, el. paštas, LinkedIn, CV, hero žodis ir paveikslai | `data.js` → `SITE` |
 | Projektai (pavadinimas, metai, rolės, aprašymas, nuoroda, viršelis, galerija) | `data.js` → `PROJECTS` |
 | Kurie projektai rodomi pradžios puslapyje | `data.js` → `SELECTED` |
-| Įrankiai (Tech stack) pradžios puslapyje | `data.js` → `STACK`: grupės, aprašymai ir įrankiai su SVG logotipais (arba `sym` – trumpas tekstas vietoj logotipo) |
+| Įrankiai (Tech stack) pradžios puslapyje, virš atrinktų darbų | `data.js` → `STACK`: grupės, aprašymai ir įrankiai su SVG logotipais (arba `sym` – trumpas tekstas vietoj logotipo) |
 | Archyvo sąrašas | `data.js` → `ARCHIVE` |
 | Meniu, mygtukų, antraščių ir etikečių žodžiai (EN ir LT) | `data.js` → `UI` |
 | Spalvos, šriftų dydžiai, tarpai, animacijų kreivės | `style.css` → `:root` |
