@@ -123,6 +123,7 @@ html:not(.js) .loader{display:none}
 .hdr a::before,.hdr button::before{content:"";position:absolute;inset:-1.2vw -.27vw}
 .hdr-logo{justify-self:start;display:flex}
 .hdr-nav{display:flex;gap:.55vw}
+.hdr-nav .m{padding-top:.35em;margin-top:-.35em}   /* room above the mask so the raised (6) / (PDF) is not cut off */
 .hdr-end{justify-self:end;display:flex;align-items:center;gap:2.2vw}
 /* Once the page is scrolled, each group of the top bar sits on its own frosted pill in the page colour.
    The bar then drops the difference blend, so its text takes the theme's ink colour.
