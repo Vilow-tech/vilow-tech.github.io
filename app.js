@@ -85,6 +85,20 @@
     </section>`;
   }
 
+  function stack() {
+    const K = window.STACK;
+    let n = 0;
+    return `<section class="sec stk">
+      <div class="sec-head" data-reveal><h2 class="h-xl" data-split>${T(K.title)}</h2><p class="stk-lead" data-split>${T(K.lead)}</p></div>
+      <div class="stk-cols">${K.groups.map((g, i) => `<div class="stk-g" data-reveal>
+        <span class="rule"></span>
+        <h3 class="stk-h"><span class="num">${mask(pad(i + 1))}</span><span data-split>${T(g.name)}</span></h3>
+        <p class="stk-what" data-split>${T(g.what)}</p>
+        <ul class="stk-tiles" data-fade>${g.tools.map(t => `<li class="tl"><span class="tl-n" aria-hidden="true">${pad(++n)}</span>${t.logo || `<span class="tl-sym" aria-hidden="true">${esc(t.sym)}</span>`}<span class="tl-name">${esc(t.name)}</span></li>`).join('')}</ul>
+      </div>`).join('')}</div>
+    </section>`;
+  }
+
   function footer() {
     return `<footer class="ftr" data-reveal>
       <div class="row">
@@ -116,6 +130,7 @@
           <div class="sec-head" data-reveal><h2 class="h-xl" data-split>${esc(ui.selected)}</h2>${cta('?work', ui.seeAll)}</div>
           <div class="grid">${sel.map(card).join('')}</div>
         </section>
+        ${stack()}
         ${footer()}
       </div>`;
     },

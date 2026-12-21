@@ -279,6 +279,26 @@ html:not(.js) .loader{display:none}
 .card:hover .card-arrow,.card:focus-visible .card-arrow{opacity:1;transform:none}
 .card-meta{margin-left:auto;font-size:var(--fs-xs);color:var(--mute)}
 
+
+/* ============ tech stack (home) ============ */
+/* Three groups side by side, each under its own hairline; tools are small tiles on the image placeholder colour. */
+.stk-lead{max-width:21em;font-size:var(--fs-xs);color:var(--mute)}
+.stk-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut)}
+.stk-g{position:relative;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding-top:1.35vw}   /* rows line up across groups */
+.stk-h{display:flex;align-items:baseline;gap:.6vw;font-size:var(--fs-m);line-height:1.1;font-weight:inherit;letter-spacing:-.025em}
+.stk-h .num{font-size:var(--fs-xxs);letter-spacing:0}
+.stk-what{max-width:23em;margin-top:.5vw;font-size:var(--fs-xs);color:var(--mute)}
+.stk-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut);margin-top:1.6vw;list-style:none}
+.tl{display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:4/3;padding:.9vw 1vw 1vw;border-radius:var(--r);background:var(--ph);transition:background-color .6s var(--ease-hover)}
+.tl-n{font-size:var(--fs-xxs);color:var(--mute)}
+.tl-logo,.tl-sym{align-self:center;justify-self:start;transform-origin:0 50%;transition:transform .8s var(--ease-hover)}
+.tl-logo{width:auto;max-width:70%;height:2.8vw}
+.tl-sym{font-size:2.6vw;line-height:1;font-weight:700;letter-spacing:-.05em}
+.tl-name{font-size:var(--fs-xs);white-space:nowrap}
+@media (hover:hover){
+  .tl:hover{background:color-mix(in srgb,var(--ph),var(--ink) 7%)}
+  .tl:hover :is(.tl-logo,.tl-sym){transform:scale(1.1)}
+}
 /* ============ archive ============ */
 .alist{margin-top:7vw;position:relative}
 .ahead{display:grid;grid-template-columns:6fr 5fr 1fr;padding:.9vw 0 .7vw;font-size:var(--fs-xs);color:var(--mute);position:relative}
@@ -392,6 +412,15 @@ html:not(.js) .loader{display:none}
   .grid{grid-template-columns:1fr;gap:10vw}
   .grid-all{margin-top:14vw}
   .card{gap:2.4vw}
+  .stk-cols{grid-template-columns:1fr;row-gap:10vw}
+  .stk-g{display:block;padding-top:4vw}
+  .stk-h{gap:2vw}
+  .stk-what{margin-top:1.5vw}
+  .stk-tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4vw}
+  .tl{aspect-ratio:1;padding:2.4vw 2.6vw 2.6vw}
+  .tl-logo{height:8vw}
+  .tl-sym{font-size:7.4vw}
+  .tl-name{font-size:3.2vw}
   .card-media{height:68vw}
   .card-media.is-contain img{padding:5vw 6vw 0}
   .card-cap{gap:2vw}
