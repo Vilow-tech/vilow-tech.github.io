@@ -60,7 +60,7 @@
     const chars = s => [...s].map(ch => `<span class="tt-ch" style="--d:${(0.2 + i++ * 0.05).toFixed(2)}s">${esc(ch)}</span>`).join('');
     return `<h1 class="tt ${cls}" aria-label="${esc(label)}">
       <span class="tt-half tt-l" aria-hidden="true">${chars(left)}</span>
-      <span class="tt-media" aria-hidden="true">${imgs.map((s, k) => `<img src="${s}" alt="" decoding="async" style="z-index:${k ? 0 : 1}">`).join('')}</span>
+      <span class="tt-media" aria-hidden="true"><span class="tt-card">${[0, 1].map(f => `<span class="tt-face">${imgs.map((s, k) => `<img src="${s}" alt="" decoding="async"${k === f % imgs.length ? ' class="is-on"' : ''}>`).join('')}</span>`).join('')}</span></span>
       <span class="tt-half tt-r" aria-hidden="true">${chars(right)}</span>
     </h1>`;
   }
@@ -307,21 +307,25 @@
     onCleanup(() => io.disconnect());
   }
 
+  /* The title card flips like a playing card: the face turning to the front already shows the next image,
+     and once a flip lands the face now at the back gets the image after that. Every face holds all images
+     (so the loader waits for them and nothing has to load mid-flip); .is-on picks the one shown. */
   function playTitle(tt) {
     tt.classList.add('is-play');
-    const imgs = $$('.tt-media img', tt);
-    if (imgs.length < 2 || reduce) return;
-    let i = 0, z = 1, timer;
+    const card = $('.tt-card', tt), faces = $$('.tt-face', tt);
+    const n = $$('img', faces[0]).length;
+    if (n < 2 || reduce) return;
+    const show = (face, k) => $$('img', face).forEach((im, j) => im.classList.toggle('is-on', j === k));
+    let i = 0, turn = 0, timer, after;
     const start = setTimeout(() => {
       timer = setInterval(() => {
         if (document.hidden) return;
-        i = (i + 1) % imgs.length;
-        const im = imgs[i];
-        im.classList.remove('is-top'); void im.offsetWidth;
-        im.style.zIndex = ++z; im.classList.add('is-top');
-      }, 1600);
+        i = (i + 1) % n; turn++;
+        card.style.setProperty('--turn', turn);
+        after = setTimeout(() => show(faces[(turn + 1) % 2], (i + 1) % n), 1150);
+      }, 1800);
     }, 2200);
-    onCleanup(() => { clearTimeout(start); clearInterval(timer); });
+    onCleanup(() => { clearTimeout(start); clearInterval(timer); clearTimeout(after); });
   }
 
   /* ================= page features ================= */

@@ -43,7 +43,7 @@ Pirmą kartą atėjus svetainė yra tamsi. Mygtukas viršuje dešinėje, prieš 
 ## Interakcijos
 
 - Krovimo ekranas su procentų skaitikliu, kuris seka tikrą paveikslų įkėlimą, tada užuolaida pakyla aukštyn.
-- Hero: raidės kyla po vieną, vardo pusės išsiskiria, tarp jų 3D pasisukimu atsiranda paveikslas, o paveikslai keičiasi kas 1,6 s.
+- Hero: raidės kyla po vieną, vardo pusės išsiskiria, tarp jų 3D pasisukimu atsiranda paveikslo kortelė, kuri kas 1,8 s apsiverčia kaip korta ir parodo kitą paveikslą (taip pat „Darbai“ ir „Archyvas“ antraštėse).
 - Tekstas atsiranda eilutėmis iš kaukės (eilutės skaičiuojamos automatiškai ir persiskaičiuoja keičiant lango plotį).
 - Skirtukų linijos išsitiesia iš kairės, projektų kortelės išryškėja, paveikslas švelniai priartėja.
 - Nuorodų pabraukimas „nubraukiamas“ iš kairės ir išeina į dešinę.
