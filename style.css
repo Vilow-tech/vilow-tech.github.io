@@ -376,7 +376,7 @@ html:not(.js) .loader{display:none}
 /* ============ case study (project page, right column) ============ */
 /* Text runs at a reading width from the section title's edge; images use the whole column.
    The screen strip bleeds past the page edge on the right and drifts sideways on scroll (caseStrip in app.js). */
-.cs{grid-column:6/13;min-width:0;display:flex;flex-direction:column}
+.cs{grid-column:6/13;min-width:0;display:flex;flex-direction:column;margin-left:4vw}   /* air between the sticky info text and the case study */
 .cs-strip{overflow:hidden;margin-right:calc(var(--pad) * -1)}
 .cs-strip-in{display:flex;gap:var(--gut);width:max-content;transform:translate3d(var(--x,0px),0,0);will-change:transform}
 .cs-phone{flex:none;width:12vw;aspect-ratio:480/1038;border-radius:1.1vw;overflow:hidden;background:var(--ph)}
@@ -504,7 +504,7 @@ html:not(.js) .loader{display:none}
   .proj-end{margin-top:16vw}
   .proj-link{gap:2vw 6vw}
 
-  .cs{grid-column:1/-1}
+  .cs{grid-column:1/-1;margin-left:0}
   .cs-strip{margin-left:calc(var(--pad) * -1)}
   .cs-phone{width:36vw;border-radius:3.4vw}
   .cs-intro{margin-top:12vw}
