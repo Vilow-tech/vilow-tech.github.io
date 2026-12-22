@@ -375,12 +375,28 @@ html:not(.js) .loader{display:none}
 
 /* ============ case study (project page, right column) ============ */
 /* Text runs at a reading width from the section title's edge; images use the whole column.
-   The screen strip bleeds past the page edge on the right and drifts sideways on scroll (caseStrip in app.js). */
+   The screen carousel on top steps on its own (caseCarousel in app.js). */
 .cs{grid-column:6/13;min-width:0;display:flex;flex-direction:column;margin-left:4vw}   /* air between the sticky info text and the case study */
-.cs-strip{overflow:hidden;margin-right:calc(var(--pad) * -1)}
-.cs-strip-in{display:flex;gap:var(--gut);width:max-content;transform:translate3d(var(--x,0px),0,0);will-change:transform}
-.cs-phone{flex:none;width:12vw;aspect-ratio:480/1038;border-radius:1.1vw;overflow:hidden;background:var(--ph)}
-.cs-phone img{width:100%;height:100%;object-fit:cover}
+/* Screen carousel, as on the motion portfolio's project page: a glow box (violet → pink, veiled by the page colour,
+   film grain on top) with phones in frames; everything is sized from the box width (1120 × 960 there, phone 360 × 743). */
+.cs-car{--c1:176 160 255;--c2:255 176 214;--veil:.3;--veil-rgb:255 255 255;--pw:calc(100cqw * 360 / 1120);
+  position:relative;aspect-ratio:1120/960;border-radius:var(--r);overflow:hidden;container-type:inline-size;isolation:isolate}
+[data-theme="dark"] .cs-car{--veil-rgb:11 11 11}
+.cs-car[data-fade]{transform:scale(.94);transition:opacity 1.6s var(--ease) var(--d,0s),transform 1.6s var(--ease) var(--d,0s)}
+.cs-car[data-fade].is-in{transform:none}
+.cs-car-glow{position:absolute;inset:0;container-type:size;pointer-events:none}
+.cs-car-glow:before,.cs-car-glow:after{content:"";position:absolute;inset:0}
+.cs-car-glow:before{background:linear-gradient(rgb(var(--veil-rgb)/var(--veil)) 0 100%),
+  radial-gradient(circle 65cqmax at 96% 94%,rgb(var(--c1)) 0,rgb(var(--c1)/.94) 42%,rgb(var(--c1)/.46) 70%,rgb(var(--c1)/0) 100%),
+  radial-gradient(circle 65cqmax at 4% 6%,rgb(var(--c2)) 0,rgb(var(--c2)/.94) 42%,rgb(var(--c2)/.46) 70%,rgb(var(--c2)/0) 100%),
+  color-mix(in srgb,rgb(var(--c1)),rgb(var(--c2)))}
+.cs-car-glow:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme="dark"] .cs-car-glow:after{opacity:.18}
+.cs-hp{position:absolute;top:50%;left:50%;width:var(--pw);aspect-ratio:360/743;margin:calc(var(--pw) * -743 / 720) 0 0 calc(var(--pw) / -2);
+  border-radius:calc(var(--pw) * 62 / 360);background:#1b1b1d;will-change:transform;
+  box-shadow:inset 0 0 0 calc(var(--pw) * 3 / 360) #b9b5c4,inset 0 0 0 calc(var(--pw) * 5 / 360) #e7e4ee,inset 0 0 0 calc(var(--pw) * 7 / 360) #77737f}
+.cs-hp > div{position:absolute;left:4.111%;top:1.655%;width:91.778%;height:96.69%;border-radius:calc(var(--pw) * 49 / 360);overflow:hidden;background:var(--ph)}
+[data-fade] .cs-hp img{width:100%;height:100%;object-fit:cover;transform:none}
 .cs-intro{margin-top:7vw}
 .cs-lead{font-size:var(--fs-l);line-height:1.02;letter-spacing:-.04em;font-weight:430}
 .cs-sum{margin-top:2.2vw;max-width:40vw;font-size:var(--fs-s);line-height:1.3;--ind:3vw}
@@ -505,8 +521,7 @@ html:not(.js) .loader{display:none}
   .proj-link{gap:2vw 6vw}
 
   .cs{grid-column:1/-1;margin-left:0}
-  .cs-strip{margin-left:calc(var(--pad) * -1)}
-  .cs-phone{width:36vw;border-radius:3.4vw}
+  .cs-car{aspect-ratio:345/480;--pw:calc(100cqw * 180 / 345)}   /* as the motion site on phones: a 480px box, phones at half size */
   .cs-intro{margin-top:12vw}
   .cs-lead{font-size:9.4vw}
   .cs-sum{max-width:none;margin-top:5vw;--ind:10vw}
@@ -545,8 +560,6 @@ html:not(.js) .loader{display:none}
   .tp.is-run .tp-panel,.tp.is-run .tp-scrim,.tp.is-run .tp-label,.stage.is-leaving{animation-duration:.01s}
   .ab-photo{opacity:1;transform:none;transition:none}
   .ab-photo img{transform:none}
-  .cs-strip{overflow-x:auto}
-  .cs-strip-in{transform:none}
   .cs-list .is-dot::before{opacity:1;transition:none}
   .tg-sun,.tg-moon{transition:none!important}
 }

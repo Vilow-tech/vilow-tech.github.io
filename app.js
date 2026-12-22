@@ -118,7 +118,7 @@
 
   /* ================= case study =================
      A project with an entry in window.CASES (data.js) shows its case study in the right column instead of
-     the image stack: a strip of app screens that drifts sideways while the page scrolls (caseStrip),
+     the image stack: a carousel of app screens in phone frames that steps on its own (caseCarousel),
      the case title and summary, the project details, then numbered sections. Stats count up (countUp). */
   const num = (v, s) => {
     let t = v.toFixed(Number.isInteger(s.value) ? 0 : 1);
@@ -139,7 +139,7 @@
     C.story.forEach(b => b.h2 ? secs.push({ h: b, blocks: [] }) : secs[secs.length - 1].blocks.push(b));
     const shot = k => `${T(p.title)}, ${esc(ui.imageOf.replace('{i}', k + 1).replace('{n}', C.hero.length))}`;
     return `<div class="cs">
-      <div class="cs-strip" data-fade><div class="cs-strip-in">${C.hero.map((src, k) => `<figure class="cs-phone"><img src="${src}" alt="${shot(k)}" decoding="async"></figure>`).join('')}</div></div>
+      <div class="cs-car" data-fade><span class="cs-car-glow" aria-hidden="true"></span>${C.hero.map((src, k) => `<figure class="cs-hp"><div><img src="${src}" alt="${shot(k)}" decoding="async"></div></figure>`).join('')}</div>
       <div class="cs-intro" data-reveal><p class="cs-lead" data-split>${T(C.title)}</p><p class="cs-sum indent" data-split>${T(C.summary)}</p></div>
       <dl class="cs-det">${C.details.map(([h, v]) => `<div data-reveal><span class="rule"></span><dt data-split>${T(h)}</dt>${v.map(x => `<dd data-split>${T(x)}</dd>`).join('')}</div>`).join('')}</dl>
       ${secs.map((s, k) => `<section class="cs-sec">
@@ -445,25 +445,39 @@
     onCleanup(() => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf); });
   }
 
-  /* Case study: the screen strip slides left by its overflow while it crosses the viewport
-     (from the moment it enters, or from the top of the page if it is already in view, until it leaves). */
-  function caseStrip() {
-    const strip = $('.cs-strip', view);
-    if (!strip || reduce) return;
-    const row = strip.firstElementChild;
-    let raf = 0;
-    const upd = () => {
-      raf = 0;
-      const top = strip.getBoundingClientRect().top + scrollY, h = strip.offsetHeight;
-      const start = Math.max(0, top - innerHeight), end = top + h;
-      const p = Math.min(Math.max((scrollY - start) / (end - start), 0), 1);
-      row.style.setProperty('--x', `${(-p * Math.max(row.offsetWidth - strip.clientWidth, 0)).toFixed(1)}px`);
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
-    upd();
-    addEventListener('scroll', on, { passive: true });
-    addEventListener('resize', on);
-    onCleanup(() => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf); });
+  /* Case study carousel, as on the motion portfolio's project page: the phones sit in slots -3…4 (one phone
+     width ≈ 104.7% apart, the middle one full size, the rest at 280/360) and all step one slot left every
+     2.4 s (1.4 s move, 1 s hold). The phone that leaves at slot -3 jumps, hidden, to slot 4. The loop is one
+     Web Animation per phone; it waits ~1 s after the page enters and pauses while out of view or the tab is hidden. */
+  function caseCarousel() {
+    const box = $('.cs-car', view);
+    if (!box) return;
+    const phones = $$('.cs-hp', box), n = phones.length, STEP = 2.4, MOVE = 1.4, N = n * STEP, small = 280 / 360;
+    const X = { '-3': -1061, '-2': -713, '-1': -377, 0: 0, 1: 377, 2: 713, 3: 1061, 4: 1409 };   // px at a 360px phone
+    const at = (slot, s) => `translateX(${(X[slot] / 3.6).toFixed(3)}%) scale(${s})`, E = 'cubic-bezier(.4,0,.2,1)', runs = [];
+    phones.forEach((el, i) => {
+      let slot = i <= 4 ? i : i - n;
+      const f = [{ offset: 0, transform: at(slot, slot === 0 ? 1 : small), opacity: 1 }];
+      const add = (sec, sl, s, o, easing = 'linear') => { f[f.length - 1].easing = easing; f.push({ offset: Math.min(sec / N, 1), transform: at(sl, s), opacity: o }); };
+      for (let k = 0; k < n; k++) {
+        const t0 = STEP * k, to = slot - 1, s = to === 0 ? 1 : small, last = k === n - 1;
+        add(t0 + MOVE, to, s, 1, E);
+        if (to < -2) {
+          add(t0 + STEP - .004, to, s, 1); add(t0 + STEP - .002, to, s, 0); add(t0 + STEP - .001, 4, s, 0);
+          add(t0 + STEP, 4, s, last ? 1 : 0); if (!last) add(t0 + STEP + .002, 4, s, 1);
+          slot = 4;
+        } else { add(t0 + STEP, to, s, 1); slot = to; }
+      }
+      el.style.transform = f[0].transform;
+      if (!reduce) runs.push(el.animate(f, { duration: N * 1000, delay: 980, iterations: Infinity }));
+    });
+    if (!runs.length) return;
+    let vis = true;
+    const sync = () => runs.forEach(r => vis && !document.hidden ? r.play() : r.pause());
+    const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; sync(); }, { threshold: .08 });
+    io.observe(box);
+    document.addEventListener('visibilitychange', sync);
+    onCleanup(() => { io.disconnect(); document.removeEventListener('visibilitychange', sync); runs.forEach(r => r.cancel()); });
   }
 
   /* Case study stats count up from zero the first time they are seen */
@@ -511,7 +525,7 @@
     observe();
     archiveHover();
     aboutPhoto();
-    caseStrip();
+    caseCarousel();
     countUp();
   }
 
