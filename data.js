@@ -88,7 +88,7 @@ window.PROJECTS = [
     },
     link: 'https://www.oftet.com/',
     cover: { src: 'img/oftet-web/cover.jpg', fit: 'cover' },
-    images: ['img/oftet-web/home-candidate.jpg', 'img/oftet-web/home-employer.jpg', 'img/oftet-web/onb-role.jpg', 'img/oftet-web/feed-firstrun.jpg', 'img/oftet-web/create-step3.jpg', 'img/oftet-web/map-panel.jpg', 'img/oftet-web/messages.jpg', 'img/oftet-web/dash-verified.jpg']
+    // the page itself is the case study in CASES below
   },
   {
     id: 'palanga',
@@ -171,10 +171,12 @@ window.SELECTED = ['oftet-app', 'oftet-web', 'palanga', 'payra'];
 /* Tech stack on the home page, above Selected work (taken from the portfolio-motion site).
    Each tool has an inline SVG logo, or `sym`: short text drawn in its place. */
 /* Case studies shown on a project page instead of its image column (see caseStudy in app.js), keyed by project id.
-   hero: app screens in the strip that drifts sideways; details: [heading, [lines]].
-   story, read top to bottom: { h2, sub? } starts a numbered section; { p: [text or { quote }] };
-   { list: [[label, text] or text] }; { img, w, h, narrow? } (narrow: square shots at text width);
-   { pair: [img, img] }; { stats: [{ value, pre?, suffix?, group?, text }] } count up when shown.
+   Top of the page: hero (app screens, shown in the phone carousel) or cover { img, w, h } (one wide picture).
+   details: [heading, [lines]]; stats?: numbers under the details, as in a stats block.
+   story, read top to bottom: { h2, sub? } starts a numbered section; { h3 } a heading inside it;
+   { p: [text or { quote }] }; { list: [[label, text] or text] }; { decision: { intro?, challenge, decision, why } };
+   { img, w, h, cap?, narrow? } (cap: caption under it; narrow: square shots at text width);
+   { pair: [img, img] } (each may have a cap); { stats: [{ value, pre?, suffix?, group?, text }] } count up when shown.
    Ported from the portfolio-motion project (cases.js + cases-lt.js). */
 window.CASES = {
   'oftet-app': {
@@ -400,6 +402,312 @@ window.CASES = {
         ]
       }
     ]
+  },
+  'oftet-web': {
+    title: { en: 'Designing a video-first job marketplace for candidates and employers', lt: 'Vaizdo įrašais paremtos darbo platformos dizainas kandidatams ir darbdaviams' },
+    summary: { en: 'Taking a video-first hiring marketplace from the phone to the browser, for the people who apply and the companies who hire.', lt: 'Vaizdo įrašais paremtą darbo paieškos platformą perkėliau iš telefono į naršyklę – tiems, kurie ieško darbo, ir įmonėms, kurios samdo.' },
+    cover: { img: 'img/oftet-web/cover.jpg', w: 1800, h: 1350 },
+    details: [
+      [{ en: 'Role', lt: 'Vaidmuo' }, [{ en: 'Product Designer', lt: 'Produkto dizaineris' }]],
+      [{ en: 'Timeline', lt: 'Trukmė' }, [{ en: 'Under 3 months', lt: 'Mažiau nei 3 mėnesiai' }, '2025']],
+      [
+        { en: 'Team', lt: 'Komanda' },
+        [{ en: 'Founder', lt: 'Įkūrėjas' }, { en: '2 developers', lt: '2 programuotojai' }]
+      ],
+      [{ en: 'Tools', lt: 'Įrankiai' }, ['Figma, Maze, Trello, Hotjar']]
+    ],
+    stats: [
+      { value: 1300, suffix: '+', text: { en: 'monthly active users', lt: 'aktyvių vartotojų per mėnesį' } },
+      { value: 60, pre: '~', suffix: '%', text: { en: 'of visitors on mobile', lt: 'lankytojų naudoja telefoną' } },
+      {
+        value: 16,
+        text: { en: 'markets: Lithuania, Latvia, Estonia, Sweden, Spain, the Netherlands and more', lt: 'rinkų: Lietuva, Latvija, Estija, Švedija, Ispanija, Nyderlandai ir kitos' }
+      }
+    ],
+    story: [
+      { h2: { en: 'Overview', lt: 'Apžvalga' } },
+      {
+        p: [
+          { en: 'Oftet is a job marketplace built around short videos. Employers show their workplace and team on video, and candidates introduce themselves on video instead of sending only a written CV.', lt: 'Oftet – trumpais vaizdo įrašais paremta darbo skelbimų platforma. Darbdaviai vaizdo įrašu parodo savo darbo vietą ir komandą, o kandidatai prisistato vaizdo įrašu, užuot siuntę vien rašytinį CV.' },
+          { en: 'Hiring for frontline roles such as kitchen staff, warehouse workers, drivers and shop assistants often runs on text listings and PDFs that say little about the people or the place. Oftet’s goal was to let both sides see each other before the first conversation.', lt: 'Samdant tiesioginio darbo pozicijoms – virtuvės darbuotojus, sandėlininkus, vairuotojus, pardavėjus – dažniausiai pasikliaujama tekstiniais skelbimais ir PDF failais, kurie mažai pasako apie žmones ar vietą. Oftet tikslas – leisti abiem pusėms pamatyti viena kitą dar prieš pirmąjį pokalbį.' },
+          { en: 'As Product Designer, I designed the MVP from zero to one in under three months: core product flows, the design system, interactive prototypes and the launch landing page, all handed over dev-ready.', lt: 'Kaip produkto dizaineris per mažiau nei tris mėnesius sukūriau MVP nuo nulio: pagrindinius produkto srautus, dizaino sistemą, interaktyvius prototipus ir paleidimo nukreipimo puslapį – viską perdaviau paruoštą programuotojams.' },
+          { quote: { en: '“Show the job, don’t describe it.”', lt: '„Parodyk darbą, o ne jį aprašyk.“' } },
+          { en: 'The rule I used for every section: a real screen, a real video frame or a real UI fragment instead of an illustration.', lt: 'Taisyklė, kurios laikiausi kiekvienoje dalyje: tikras ekranas, tikras vaizdo įrašo kadras ar tikra sąsajos dalis vietoje iliustracijos.' }
+        ]
+      },
+      {
+        pair: [
+          {
+            img: 'img/oftet-web/home-candidate.jpg',
+            w: 1600,
+            h: 1184,
+            cap: { en: 'The home screen candidate side: job adverts as a vertical video feed, with About, Apply, Chat, Save and Share beside each video.', lt: 'Pradinis ekranas kandidato pusėje: darbo skelbimai kaip vertikalus vaizdo įrašų srautas, šalia kiekvieno – Apie, Kandidatuoti, Pokalbis, Išsaugoti ir Dalintis.' }
+          },
+          {
+            img: 'img/oftet-web/home-employer.jpg',
+            w: 1600,
+            h: 1184,
+            cap: { en: 'The home screen employer side: the same feed shows candidate video introductions, split into Applicants and Public.', lt: 'Pradinis ekranas darbdavio pusėje: tame pačiame sraute rodomi kandidatų vaizdo prisistatymai, suskirstyti į Kandidatus ir Viešus.' }
+          }
+        ]
+      },
+      { img: 'img/oftet-web/overview-wide.jpg', w: 1600, h: 987 },
+      { h2: { en: 'Candidate experience', lt: 'Kandidato patirtis' } },
+      { h3: { en: 'The problem', lt: 'Problema' } },
+      {
+        p: [
+          { en: 'For hourly and frontline jobs, a text listing and a CV hide what matters most to both sides.', lt: 'Valandiniame ir tiesioginiame darbe tekstinis skelbimas ir CV paslepia tai, kas abiem pusėms svarbiausia.' },
+          { en: 'Candidates can’t see the workplace. A listing says "kitchen assistant, €800–1000" but not what the kitchen, the team or the culture is like.', lt: 'Kandidatai nemato darbo vietos. Skelbime parašyta „virtuvės pagalbininkas, 800–1000 €“, bet ne tai, kokia ta virtuvė, komanda ar kultūra.' },
+          { en: 'A CV undersells many good candidates. Personality, energy and language skills don’t show up in a PDF.', lt: 'CV nuvertina daug gerų kandidatų. Asmenybė, energija ir kalbų mokėjimas PDF faile nesimato.' },
+          { en: 'Many users are cross-border job seekers. They need to pick a home country and a target country, and filter by city and distance.', lt: 'Daug vartotojų ieško darbo kitoje šalyje. Jiems reikia pasirinkti savo šalį ir tikslinę šalį bei filtruoti pagal miestą ir atstumą.' }
+        ]
+      },
+      { h3: { en: 'The approach', lt: 'Sprendimo kryptis' } },
+      {
+        list: [
+          [
+            { en: 'Onboarding', lt: 'Pradžia' },
+            { en: 'role choice at the very first screen, so each audience gets its own onboarding and feed.', lt: 'vaidmens pasirinkimas pačiame pirmame ekrane, kad kiekviena auditorija gautų savo įvadą ir srautą.' }
+          ],
+          [
+            { en: 'Creating check-ins', lt: 'Registracija' },
+            { en: 'low-friction sign-up with phone, Google, Facebook or Apple.', lt: 'paprasta registracija telefonu, per Google, Facebook ar Apple.' }
+          ],
+          [
+            { en: 'Create a questionnaire', lt: 'Klausimynas' },
+            { en: 'three short questions to personalise the feed before the user sees it.', lt: 'trys trumpi klausimai, kurie suasmenina srautą dar prieš vartotojui jį pamatant.' }
+          ],
+          [
+            { en: 'Main feed', lt: 'Pagrindinis srautas' },
+            { en: 'a vertical video feed of job adverts as the home screen.', lt: 'vertikalus darbo skelbimų vaizdo įrašų srautas kaip pradinis ekranas.' }
+          ],
+          [
+            { en: 'Creating a job card', lt: 'Profilio kortelė' },
+            { en: 'a step-by-step builder for the candidate’s own video card.', lt: 'žingsnis po žingsnio kandidato vaizdo kortelės kūrimas.' }
+          ],
+          [
+            { en: 'Features', lt: 'Funkcijos' },
+            { en: 'apply, chat and save directly from the video.', lt: 'kandidatuoti, rašyti ir išsaugoti tiesiai iš vaizdo įrašo.' }
+          ]
+        ]
+      },
+      { h3: { en: 'Onboarding', lt: 'Pradžia' } },
+      {
+        p: [
+          { en: 'The first screen asks one question: do you want a job or do you want to hire. Sign-up then explains the product’s value in two lines next to the login options, and three questions (home country, target countries, interests) set up the feed.', lt: 'Pirmame ekrane užduodamas vienas klausimas: ieškote darbo ar norite samdyti. Registracijoje šalia prisijungimo būdų dviem eilutėmis paaiškinama produkto nauda, o trys klausimai (gyvenamoji šalis, tikslinės šalys, interesai) paruošia srautą.' }
+        ]
+      },
+      {
+        img: 'img/oftet-web/onb-intro.jpg',
+        w: 1600,
+        h: 1138,
+        cap: { en: 'Intro screen to the product.', lt: 'Įvadinis produkto ekranas.' }
+      },
+      {
+        img: 'img/oftet-web/onb-role.jpg',
+        w: 1600,
+        h: 1138,
+        cap: { en: 'One decision splits the product into two experiences.', lt: 'Vienas sprendimas padalija produktą į dvi patirtis.' }
+      },
+      {
+        pair: [
+          {
+            img: 'img/oftet-web/onb-signup.jpg',
+            w: 1600,
+            h: 1138,
+            cap: { en: 'Sign-up with phone or social accounts, with the value proposition alongside.', lt: 'Registracija telefonu ar socialinėmis paskyromis, šalia – produkto nauda.' }
+          },
+          {
+            img: 'img/oftet-web/onb-questions.jpg',
+            w: 1600,
+            h: 1138,
+            cap: { en: 'Short questions about home and target countries personalise the feed.', lt: 'Trumpi klausimai apie gyvenamąją ir tikslinę šalį suasmenina srautą.' }
+          }
+        ]
+      },
+      { h3: { en: 'Video feed and guided first run', lt: 'Vaizdo įrašų srautas ir pirmasis naudojimas' } },
+      {
+        decision: {
+          intro: { en: 'The home screen is the product. Each job advert plays full height with location, company, role and salary on top, and the actions sit in a column on the right. On the first visit, small tooltips point out key features such as the filter, one at a time, instead of a long tutorial.', lt: 'Pradinis ekranas ir yra produktas. Kiekvienas darbo skelbimas rodomas per visą aukštį: viršuje vieta, įmonė, pareigos ir atlyginimas, o veiksmai – stulpelyje dešinėje. Pirmą kartą užsukus maži patarimai po vieną parodo svarbiausias funkcijas, pavyzdžiui, filtrą, vietoje ilgos pamokos.' },
+          challenge: { en: 'Video is engaging, but candidates still need the hard facts to decide in seconds whether a job is worth watching.', lt: 'Vaizdo įrašas įtraukia, bet kandidatams vis tiek reikia tikslių faktų, kad per kelias sekundes nuspręstų, ar darbą verta žiūrėti.' },
+          decision: { en: 'Pin location, company, role and the net or gross salary range on every advert as chips over the video.', lt: 'Kiekviename skelbime ant vaizdo įrašo prisegti vietą, įmonę, pareigas ir atlyginimo intervalą (neto ar bruto).' },
+          why: { en: 'Users get the facts and the atmosphere together, and can scroll past jobs that don’t fit without opening anything.', lt: 'Vartotojai gauna ir faktus, ir atmosferą kartu, o netinkančius darbus gali praleisti nieko neatidarę.' }
+        }
+      },
+      {
+        img: 'img/oftet-web/feed-firstrun.jpg',
+        w: 1600,
+        h: 1184,
+        cap: { en: 'Guided first run: one tooltip at a time, each dismissed with “Got it”.', lt: 'Pirmasis naudojimas: po vieną patarimą, kiekvienas uždaromas mygtuku „Supratau“.' }
+      },
+      { h3: { en: 'Creating a candidate profile', lt: 'Kandidato profilio kūrimas' } },
+      {
+        p: [
+          { en: 'The Create tab is where candidates build the profile that employers see in their feed. Before this, a candidate can only browse and apply. After it, employers can find them, contact them and save them. The flow had two goals: get as many candidates as possible to a finished profile, and then show them that employers are paying attention.', lt: 'Skiltyje „Kurti“ kandidatai susikuria profilį, kurį darbdaviai mato savo sraute. Iki tol kandidatas gali tik naršyti ir kandidatuoti, o po to darbdaviai gali jį rasti, susisiekti ir išsaugoti. Srautas turėjo du tikslus: kuo daugiau kandidatų atvesti iki baigto profilio ir parodyti jiems, kad darbdaviai juos pastebi.' },
+          { en: 'The empty Create tab explains the benefit in one line, “Create your professional profile and let companies spot you”, and offers a filming tutorial next to it. The builder then asks only what an employer needs to make a first decision. Each step fits on one screen, and a progress bar shows how much is left.', lt: 'Tuščia „Kurti“ skiltis viena eilute paaiškina naudą – „Susikurkite profesionalų profilį ir leiskite įmonėms jus pastebėti“ – ir šalia pasiūlo filmavimo pamoką. Kūrimo eigoje klausiama tik to, ko darbdaviui reikia pirmam sprendimui. Kiekvienas žingsnis telpa viename ekrane, o eigos juosta rodo, kiek liko.' }
+        ]
+      },
+      { h3: { en: 'Encourage the video, but don’t require it', lt: 'Skatinti vaizdo įrašą, bet jo nereikalauti' } },
+      {
+        decision: {
+          challenge: { en: 'Video is the core of Oftet, but filming yourself is the biggest barrier in the product. A required video step would stop many candidates from finishing a profile at all.', lt: 'Vaizdo įrašas yra Oftet esmė, tačiau filmuoti save – didžiausia kliūtis produkte. Privalomas vaizdo įrašo žingsnis daugeliui kandidatų neleistų baigti profilio.' },
+          decision: { en: 'Put the video in step 3, after the easy questions, and make it skippable. The step makes the case for video with three concrete benefits, and a filming tutorial is always available. A profile without video still shows as a complete card with photo, job area and start date.', lt: 'Vaizdo įrašą perkelti į 3 žingsnį, po lengvų klausimų, ir leisti jį praleisti. Šiame žingsnyje trimis konkrečiais privalumais paaiškinama, kodėl verta įrašyti vaizdo įrašą, o filmavimo pamoka visada pasiekiama. Profilis be vaizdo įrašo vis tiek rodomas kaip pilna kortelė su nuotrauka, darbo sritimi ir pradžios data.' },
+          why: { en: 'Every candidate can finish a profile and become visible to employers. Video stays the recommended path, and candidates can add one later from the dashboard.', lt: 'Kiekvienas kandidatas gali baigti profilį ir tapti matomas darbdaviams. Vaizdo įrašas lieka rekomenduojamu keliu, o pridėti jį galima vėliau iš skydelio.' }
+        }
+      },
+      {
+        pair: [
+          {
+            img: 'img/oftet-web/create-start.jpg',
+            w: 1600,
+            h: 1147,
+            cap: { en: 'Start. The empty state shows the benefit, a single call to action and a filming tutorial.', lt: 'Pradžia. Tuščiame ekrane – nauda, vienas veiksmo mygtukas ir filmavimo pamoka.' }
+          },
+          {
+            img: 'img/oftet-web/create-step1.jpg',
+            w: 1600,
+            h: 1147,
+            cap: { en: 'Step 1. Start date, up to three job areas, country and driving licence. Schedule and salary sit under optional advanced filters.', lt: '1 žingsnis. Pradžios data, iki trijų darbo sričių, šalis ir vairuotojo pažymėjimas. Grafikas ir atlyginimas – papildomuose filtruose.' }
+          }
+        ]
+      },
+      {
+        pair: [
+          {
+            img: 'img/oftet-web/create-cities.jpg',
+            w: 1600,
+            h: 1138,
+            cap: { en: 'Step 1, cities. Cities with a 1–30 km search radius, for candidates willing to commute.', lt: '1 žingsnis, miestai. Miestai su 1–30 km paieškos spinduliu tiems, kas pasiruošę važinėti.' }
+          },
+          {
+            img: 'img/oftet-web/create-step2.jpg',
+            w: 1600,
+            h: 1147,
+            cap: { en: 'Step 2. Name, short bio and phone, with a clear note that employers will see this and a visibility switch.', lt: '2 žingsnis. Vardas, trumpas aprašymas ir telefonas su aiškia pastaba, kad tai matys darbdaviai, ir matomumo jungiklis.' }
+          }
+        ]
+      },
+      {
+        pair: [
+          {
+            img: 'img/oftet-web/create-step3.jpg',
+            w: 1600,
+            h: 1147,
+            cap: { en: 'Step 3. The video intro, with three reasons to add one and a “Skip for now” option.', lt: '3 žingsnis. Vaizdo prisistatymas su trimis priežastimis jį įrašyti ir galimybe „Praleisti kol kas“.' }
+          },
+          {
+            img: 'img/oftet-web/create-step4.jpg',
+            w: 1600,
+            h: 1137,
+            cap: { en: 'Step 4. Confirmation that explains what happens next: employers can see the profile, message the candidate, and the profile can be boosted.', lt: '4 žingsnis. Patvirtinimas, paaiškinantis, kas bus toliau: darbdaviai matys profilį, galės parašyti kandidatui, o profilį galima iškelti.' }
+          }
+        ]
+      },
+      { h3: { en: 'After publishing: the profile dashboard', lt: 'Po paskelbimo: profilio skydelis' } },
+      {
+        p: [
+          { en: 'Once created, the Create tab becomes a dashboard. A new profile shows as Pending until it is reviewed, then as Verified. The candidate can make it private, edit or delete it from the card menu. Three tiles show what employers are doing with the profile:', lt: 'Sukūrus profilį, „Kurti“ skiltis tampa skydeliu. Naujas profilis rodomas kaip „Laukia patvirtinimo“, kol bus peržiūrėtas, o po to – „Patvirtintas“. Kortelės meniu kandidatas gali profilį paslėpti, redaguoti ar ištrinti. Trys plytelės rodo, ką darbdaviai daro su profiliu:' }
+        ]
+      },
+      {
+        list: [
+          [
+            { en: 'Views', lt: 'Peržiūros' },
+            { en: 'which companies opened the profile, when, and how many seconds they watched.', lt: 'kurios įmonės atidarė profilį, kada ir kiek sekundžių žiūrėjo.' }
+          ],
+          [
+            { en: 'Saved', lt: 'Išsaugoję' },
+            { en: 'which companies saved the candidate, with the role next to each.', lt: 'kurios įmonės išsaugojo kandidatą ir kokioms pareigoms.' }
+          ],
+          [
+            { en: 'Statistics', lt: 'Statistika' },
+            { en: 'time on Oftet, views by channel (Facebook, Instagram, LinkedIn, TikTok) and the candidate’s top job interests.', lt: 'laikas Oftet, peržiūros pagal kanalą (Facebook, Instagram, LinkedIn, TikTok) ir kandidato dažniausios darbo sritys.' }
+          ]
+        ]
+      },
+      {
+        decision: {
+          challenge: { en: 'After publishing a profile, candidates usually hear nothing until an employer writes. Silence makes people think the product isn’t working, and they stop coming back.', lt: 'Paskelbę profilį kandidatai paprastai nieko negirdi, kol neparašo darbdavys. Tyla verčia manyti, kad produktas neveikia, ir žmonės nebegrįžta.' },
+          decision: { en: 'Show company names, view time and saves right on the Create tab, with empty states that explain what will appear there. “Boost a profile” sits directly under the card.', lt: 'Įmonių pavadinimus, peržiūros laiką ir išsaugojimus rodyti tiesiai „Kurti“ skiltyje, o tuščios būsenos paaiškina, kas ten atsiras. „Iškelti profilį“ – iškart po kortele.' },
+          why: { en: 'Candidates see real interest before the first message arrives, so they have a reason to return. The same screen leads naturally to Boost when interest is low.', lt: 'Kandidatai mato tikrą susidomėjimą dar prieš pirmąją žinutę, todėl turi priežastį grįžti. Tas pats ekranas natūraliai veda į iškėlimą, kai susidomėjimas mažas.' }
+        }
+      },
+      {
+        img: 'img/oftet-web/dash-pending.jpg',
+        w: 1600,
+        h: 987,
+        cap: { en: 'A new video profile waits for review with a Pending badge.', lt: 'Naujas vaizdo profilis laukia patvirtinimo su žyma „Laukia“.' }
+      },
+      {
+        img: 'img/oftet-web/dash-verified.jpg',
+        w: 1600,
+        h: 1184,
+        cap: { en: 'Verified profile: card menu (make private, edit, delete) and the Views list with companies and watch time.', lt: 'Patvirtintas profilis: kortelės meniu (paslėpti, redaguoti, ištrinti) ir peržiūrų sąrašas su įmonėmis bei žiūrėjimo laiku.' }
+      },
+      { h3: { en: 'Map: finding jobs by place', lt: 'Žemėlapis: darbų paieška pagal vietą' } },
+      {
+        p: [
+          { en: 'For frontline work, where the job is matters as much as what it is. People look for work within reach of home or public transport, and cross-border job seekers want to see which cities have openings. The feed answers “what jobs are there”, and the Map answers “what jobs are near me”.', lt: 'Tiesioginiame darbe vieta svarbi ne mažiau nei pats darbas. Žmonės ieško darbo netoli namų ar viešojo transporto, o darbo kitoje šalyje ieškantieji nori matyti, kuriuose miestuose yra laisvų vietų. Srautas atsako į klausimą „kokie yra darbai“, o žemėlapis – „kokie darbai yra šalia manęs“.' }
+        ]
+      },
+      {
+        decision: {
+          intro: { en: 'Each job advert is a pin on the map. A pin stays small until the user hovers it, then it expands to show the company logo and the role, for example “Cook”. Users can compare jobs across a neighbourhood without opening each one. Search, “Play all” and Filter float over the map so the map keeps the whole screen.', lt: 'Kiekvienas darbo skelbimas – smeigtukas žemėlapyje. Smeigtukas lieka mažas, kol užvedama pelė, tada išsiplečia ir parodo įmonės logotipą bei pareigas, pavyzdžiui, „Virėjas“. Taip galima palyginti darbus visame rajone neatidarant kiekvieno. Paieška, „Leisti visus“ ir filtras plūduriuoja virš žemėlapio, todėl žemėlapis užima visą ekraną.' },
+          challenge: { en: 'Map browsing is comparison: users open several jobs in one area one after another. If every pin opened a new page, they would lose their position and zoom each time.', lt: 'Naršymas žemėlapyje yra lyginimas: vartotojai vieną po kito atidaro kelis darbus toje pačioje vietoje. Jei kiekvienas smeigtukas atidarytų naują puslapį, jie kaskart prarastų vietą ir mastelį.' },
+          decision: { en: 'Open the job video in a side panel over the map, with the same action column as the feed.', lt: 'Darbo vaizdo įrašą atidaryti šoniniame skydelyje virš žemėlapio su tuo pačiu veiksmų stulpeliu kaip sraute.' },
+          why: { en: 'Users keep their place on the map and move from pin to pin quickly. Because the panel reuses the feed’s video card, they don’t have to learn a new layout.', lt: 'Vartotojai nepraranda vietos žemėlapyje ir greitai pereina nuo smeigtuko prie smeigtuko. Kadangi skydelyje naudojama ta pati vaizdo kortelė kaip sraute, nereikia mokytis naujo išdėstymo.' }
+        }
+      },
+      {
+        img: 'img/oftet-web/map-pins.jpg',
+        w: 1600,
+        h: 987,
+        cap: { en: 'Job pins expand on hover to show the company and the role.', lt: 'Užvedus pelę, darbų smeigtukai išsiplečia ir parodo įmonę bei pareigas.' }
+      },
+      {
+        img: 'img/oftet-web/map-panel.jpg',
+        w: 1600,
+        h: 1184,
+        cap: { en: 'The job video opens in a side panel. The map stays in place behind it.', lt: 'Darbo vaizdo įrašas atsidaro šoniniame skydelyje, o žemėlapis lieka vietoje už jo.' }
+      },
+      { h3: { en: 'Messages', lt: 'Žinutės' } },
+      {
+        p: [
+          { en: 'After applying, the conversation with the employer moves to Messages. A candidate may talk to several companies at once, and many of the people who write are recruiters they have never met. The inbox had to make it obvious which job each conversation is about and what needs a reply.', lt: 'Pakandidatavus pokalbis su darbdaviu persikelia į žinutes. Kandidatas gali bendrauti su keliomis įmonėmis vienu metu, o daugelis rašančiųjų – jam nepažįstami atrankos specialistai. Pašto dėžutėje turėjo būti aišku, apie kurį darbą kiekvienas pokalbis ir į ką reikia atsakyti.' }
+        ]
+      },
+      {
+        decision: {
+          challenge: { en: 'A candidate who applies to several jobs gets messages from recruiters whose names mean nothing to them. A list of names doesn’t say which conversation belongs to which application.', lt: 'Į kelis darbus pakandidatavęs žmogus gauna žinučių iš atrankos specialistų, kurių vardai jam nieko nesako. Vardų sąrašas nepasako, kuris pokalbis kuriai paraiškai priklauso.' },
+          decision: { en: 'Show the role and company logo in each row, and open every chat with the company card and the job video the conversation is about.', lt: 'Kiekvienoje eilutėje rodyti pareigas ir įmonės logotipą, o kiekvieną pokalbį pradėti įmonės kortele ir to darbo vaizdo įrašu.' },
+          why: { en: 'Candidates recognise the job at a glance and can reply without searching for the advert again. Recruiters see which role the candidate means.', lt: 'Kandidatai iš karto atpažįsta darbą ir gali atsakyti nebeieškodami skelbimo. Atrankos specialistai mato, apie kurias pareigas kalba kandidatas.' }
+        }
+      },
+      {
+        img: 'img/oftet-web/messages.jpg',
+        w: 1600,
+        h: 1184,
+        cap: { en: 'An open chat starts with the company card and the job video.', lt: 'Atidarytas pokalbis prasideda įmonės kortele ir darbo vaizdo įrašu.' }
+      },
+      { h2: { en: 'Employer experience', lt: 'Darbdavio patirtis' } },
+      {
+        p: [
+          { en: 'Employers use the same feed with the roles reversed: they watch candidate introductions and post their own job adverts and company stories. The hard parts were company verification and teams, since a business account is usually shared by several people.', lt: 'Darbdaviai naudoja tą patį srautą, tik vaidmenys sukeisti: jie žiūri kandidatų prisistatymus ir skelbia savo darbo skelbimus bei įmonės istorijas. Sudėtingiausios dalys buvo įmonės patvirtinimas ir komandos, nes verslo paskyra dažniausiai naudojasi keli žmonės.' }
+        ]
+      },
+      { h3: { en: 'Company identification', lt: 'Įmonės identifikavimas' } },
+      {
+        p: [
+          { en: 'After sign-up, an employer selects a country and searches for the company by name or registry code. The system then checks whether the company already exists in Oftet, and the flow branches into three outcomes.', lt: 'Užsiregistravęs darbdavys pasirenka šalį ir ieško įmonės pagal pavadinimą ar registro kodą. Tada sistema patikrina, ar įmonė jau yra Oftet, ir srautas išsišakoja į tris galimus rezultatus.' }
+        ]
+      },
+      {
+        img: 'img/oftet-web/employer-flow.jpg',
+        w: 1600,
+        h: 667,
+        cap: { en: 'Company identification: three outcomes after the registry search.', lt: 'Įmonės identifikavimas: trys galimi rezultatai po paieškos registre.' }
+      }
+    ]
   }
 };
 
@@ -472,6 +780,7 @@ window.UI = {
     basedIn: 'Based in', credit: 'Credit', creditText: 'Design and development', social: 'Social',
     portraitAlt: 'Portrait of Vilius Rudelevičius',
     visit: 'Visit website', next: 'Next project', imageOf: 'image {i} of {n}',
+    keyDecision: 'Key decision', challenge: 'Challenge', decision: 'Decision', why: 'Why it works',
     open: '[ Open ]', contact: '[ Contact ]', email: 'Email :', cv: 'CV :', download: 'Download PDF', sayHello: 'say hello'
   },
   lt: {
@@ -491,6 +800,7 @@ window.UI = {
     basedIn: 'Įsikūręs', credit: 'Autorius', creditText: 'Dizainas ir programavimas', social: 'Socialiniai tinklai',
     portraitAlt: 'Vilius Rudelevičius, portretas',
     visit: 'Aplankyti svetainę', next: 'Kitas projektas', imageOf: 'paveikslas {i} iš {n}',
+    keyDecision: 'Pagrindinis sprendimas', challenge: 'Iššūkis', decision: 'Sprendimas', why: 'Kodėl tai veikia',
     open: '[ Atviras pasiūlymams ]', contact: '[ Kontaktai ]', email: 'El. paštas :', cv: 'CV :', download: 'Atsisiųsti PDF', sayHello: 'parašykite'
   }
 };

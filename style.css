@@ -397,6 +397,8 @@ html:not(.js) .loader{display:none}
   box-shadow:inset 0 0 0 calc(var(--pw) * 3 / 360) #b9b5c4,inset 0 0 0 calc(var(--pw) * 5 / 360) #e7e4ee,inset 0 0 0 calc(var(--pw) * 7 / 360) #77737f}
 .cs-hp > div{position:absolute;left:4.111%;top:1.655%;width:91.778%;height:96.69%;border-radius:calc(var(--pw) * 49 / 360);overflow:hidden;background:var(--ph)}
 [data-fade] .cs-hp img{width:100%;height:100%;object-fit:cover;transform:none}
+.cs-cover{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--ph)}   /* one picture instead of the carousel, 4:3 as on the motion site */
+.cs-cover img{width:100%;height:100%;object-fit:cover}
 .cs-intro{margin-top:7vw}
 .cs-lead{font-size:var(--fs-l);line-height:1.02;letter-spacing:-.04em;font-weight:430}
 .cs-sum{margin-top:2.2vw;max-width:40vw;font-size:var(--fs-s);line-height:1.3;--ind:3vw}
@@ -408,7 +410,8 @@ html:not(.js) .loader{display:none}
 .cs-n{font-size:var(--fs-xxs);padding-top:.7em}
 .cs-t{font-size:var(--fs-l);line-height:1.02;letter-spacing:-.04em;font-weight:430}
 .cs-sub{margin-top:.9vw;font-size:var(--fs-m);line-height:1.15;letter-spacing:-.02em;color:var(--mute)}
-.cs-text,.cs-list,.cs-stats,.cs-img,.cs-pair{margin-top:3vw}
+.cs-text,.cs-list,.cs-stats,.cs-fig,.cs-pair,.cs-dec{margin-top:3vw}
+.cs-det + .cs-stats{margin-top:5vw}
 .cs-text,.cs-list{padding-left:4vw;max-width:44vw;font-size:var(--fs-s);line-height:1.4}
 .cs-text > * + *{margin-top:1.1em}
 .cs-quote{margin:1.8em 0;font-size:var(--fs-m);line-height:1.2;letter-spacing:-.02em}
@@ -419,10 +422,23 @@ html:not(.js) .loader{display:none}
 .cs-list.is-in .is-dot::before{opacity:1}
 .cs-img{border-radius:var(--r);overflow:hidden;background:var(--ph)}
 .cs-img img{width:100%;height:auto}
-.cs-img + .cs-img{margin-top:var(--gut)}
-.cs-pair > .cs-img{margin-top:0}
-.cs-img.is-narrow{margin-left:4vw;width:min(40vw,calc(100% - 4vw))}
-.cs-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+/* pictures one after another sit close; after a caption they get room to breathe */
+.cs-fig + .cs-fig,.cs-fig + .cs-pair,.cs-pair + .cs-fig,.cs-pair + .cs-pair{margin-top:var(--gut)}
+.cs-fig.has-cap + .cs-fig,.cs-fig.has-cap + .cs-pair,.cs-pair.has-cap + .cs-fig,.cs-pair.has-cap + .cs-pair{margin-top:2.4vw}
+.cs-pair > .cs-fig,.cs-pair > .cs-fig.has-cap + .cs-fig{margin-top:0}   /* side by side: the grid gap is the only space */
+.cs-fig.is-narrow{margin-left:4vw;width:min(40vw,calc(100% - 4vw))}
+.cs-cap{margin-top:.8vw;max-width:44vw;font-size:var(--fs-xs);line-height:1.3;color:var(--mute)}
+.cs-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut);align-items:start}
+/* sub-heading inside a section, at the text's edge */
+.cs-h3{margin-top:5vw;padding-left:4vw;max-width:44vw;font-size:var(--fs-m);line-height:1.15;letter-spacing:-.02em;font-weight:430}
+.cs-h3 h3{font:inherit;letter-spacing:inherit;margin:0}
+.cs-h3 + *{margin-top:1.6vw}
+/* key decision: a card at the text's edge and width */
+.cs-dec{margin-left:4vw;max-width:40vw;padding:2.2vw;border-radius:var(--r);background:var(--ph);font-size:var(--fs-s);line-height:1.4}
+.cs-dec-k{font-size:var(--fs-xs);color:var(--mute)}
+.cs-dec-i{margin-top:1.2vw}
+.cs-dec dl{margin-top:1.6vw;display:flex;flex-direction:column;gap:1.2vw}
+.cs-dec dt{font-weight:500;margin-bottom:.2em}
 .cs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw var(--gut)}
 .cs-stat{position:relative;padding-top:1vw}
 .cs-num{font-size:var(--fs-l);line-height:1;letter-spacing:-.04em;font-weight:430;font-variant-numeric:tabular-nums}
@@ -533,10 +549,19 @@ html:not(.js) .loader{display:none}
   .cs-t{font-size:9.4vw}
   .cs-sub{margin-top:2.5vw;font-size:5.6vw}
   .cs-text,.cs-list{padding-left:0;max-width:none}
-  .cs-text,.cs-list,.cs-stats,.cs-img,.cs-pair{margin-top:7vw}
+  .cs-text,.cs-list,.cs-stats,.cs-fig,.cs-pair,.cs-dec{margin-top:7vw}
+  .cs-det + .cs-stats{margin-top:10vw}
   .cs-list{gap:5vw}
-  .cs-img.is-narrow{margin-left:0;width:100%}
+  .cs-fig.is-narrow{margin-left:0;width:100%}
+  .cs-fig.has-cap + .cs-fig,.cs-fig.has-cap + .cs-pair,.cs-pair.has-cap + .cs-fig,.cs-pair.has-cap + .cs-pair{margin-top:6vw}
+  .cs-cap{margin-top:2vw;max-width:none}
   .cs-pair{grid-template-columns:1fr}
+  .cs-pair.has-cap{row-gap:6vw}
+  .cs-h3{margin-top:12vw;padding-left:0;max-width:none;font-size:5.6vw}
+  .cs-h3 + *{margin-top:4vw}
+  .cs-dec{margin-left:0;max-width:none;padding:5vw}
+  .cs-dec-i{margin-top:3vw}
+  .cs-dec dl{margin-top:4vw;gap:4vw}
   .cs-stats{grid-template-columns:1fr 1fr;gap:8vw var(--gut)}
   .cs-stat{padding-top:2.5vw}
   .cs-num{font-size:9.4vw}

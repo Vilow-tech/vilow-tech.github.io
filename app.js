@@ -118,8 +118,9 @@
 
   /* ================= case study =================
      A project with an entry in window.CASES (data.js) shows its case study in the right column instead of
-     the image stack: a carousel of app screens in phone frames that steps on its own (caseCarousel),
-     the case title and summary, the project details, then numbered sections. Stats count up (countUp). */
+     the image stack: a carousel of app screens in phone frames that steps on its own (caseCarousel) or one cover
+     picture, the case title and summary, the project details (and stats), then numbered sections with sub-headings,
+     text, lists, key decision cards and pictures with captions. Stats count up (countUp). */
   const num = (v, s) => {
     let t = v.toFixed(Number.isInteger(s.value) ? 0 : 1);
     if (s.group) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'lt' ? '\u00a0' : ',');
@@ -127,24 +128,31 @@
     return (s.pre || '') + t + (s.suffix || '');
   };
   function caseStudy(p, C) {
-    const fig = (b, h) => `<figure class="cs-img${b.narrow ? ' is-narrow' : ''}" data-fade><img src="${b.img}" width="${b.w}" height="${b.h}" alt="${T(p.title)}, ${T(h)}" loading="lazy" decoding="async"></figure>`;
+    const fig = (b, h) => `<figure class="cs-fig${b.narrow ? ' is-narrow' : ''}${b.cap ? ' has-cap' : ''}"><div class="cs-img" data-fade><img src="${b.img}" width="${b.w}" height="${b.h}" alt="${T(p.title)}, ${T(h)}" loading="lazy" decoding="async"></div>${b.cap ? `<figcaption class="cs-cap" data-reveal><p data-split>${T(b.cap)}</p></figcaption>` : ''}</figure>`;
     const text = items => `<div class="cs-text" data-reveal>${items.map(x => x.quote ? `<blockquote class="cs-quote" data-split>${T(x.quote)}</blockquote>` : `<p data-split>${T(x)}</p>`).join('')}</div>`;
     const list = items => `<ul class="cs-list" data-reveal>${items.map(x => Array.isArray(x)
       ? `<li><p class="cs-li-h" data-split>${T(x[0])}</p><p data-split>${T(x[1])}</p></li>`
       : `<li class="is-dot"><p data-split>${T(x)}</p></li>`).join('')}</ul>`;
     const stats = items => `<div class="cs-stats">${items.map(s => `<div class="cs-stat" data-reveal><span class="rule"></span><p class="cs-num" data-v="${s.value}"${s.group ? ' data-g' : ''} data-p="${esc(s.pre || '')}" data-x="${esc(s.suffix || '')}">${mask(esc(num(s.value, s)))}</p><p class="cs-stat-t" data-split>${T(s.text)}</p></div>`).join('')}</div>`;
+    const decision = d => `<aside class="cs-dec" data-reveal><p class="cs-dec-k" data-split>${esc(ui.keyDecision)}</p>${d.intro ? `<p class="cs-dec-i" data-split>${T(d.intro)}</p>` : ''}<dl>${[['challenge', d.challenge], ['decision', d.decision], ['why', d.why]].map(([k, v]) => `<div><dt data-split>${esc(ui[k])}</dt><dd data-split>${T(v)}</dd></div>`).join('')}</dl></aside>`;
     const block = (b, h) => b.p ? text(b.p) : b.list ? list(b.list) : b.stats ? stats(b.stats)
-      : b.img ? fig(b, h) : b.pair ? `<div class="cs-pair">${b.pair.map(x => fig(x, h)).join('')}</div>` : '';
+      : b.h3 ? `<div class="cs-h3" data-reveal><h3 data-split>${T(b.h3)}</h3></div>` : b.decision ? decision(b.decision)
+      : b.img ? fig(b, h) : b.pair ? `<div class="cs-pair${b.pair.some(x => x.cap) ? ' has-cap' : ''}">${b.pair.map(x => fig(x, h)).join('')}</div>` : '';
+    const blocks = s => { let h = s.h.h2; return s.blocks.map(b => { if (b.h3) h = b.h3; return block(b, h); }).join(''); };   // pictures are named after the heading above them
     const secs = [];
     C.story.forEach(b => b.h2 ? secs.push({ h: b, blocks: [] }) : secs[secs.length - 1].blocks.push(b));
     const shot = k => `${T(p.title)}, ${esc(ui.imageOf.replace('{i}', k + 1).replace('{n}', C.hero.length))}`;
+    const top = C.hero
+      ? `<div class="cs-car" data-fade><span class="cs-car-glow" aria-hidden="true"></span>${C.hero.map((src, k) => `<figure class="cs-hp"><div><img src="${src}" alt="${shot(k)}" decoding="async"></div></figure>`).join('')}</div>`
+      : C.cover ? `<figure class="cs-cover" data-fade><img src="${C.cover.img}" width="${C.cover.w}" height="${C.cover.h}" alt="${T(p.title)}" decoding="async"></figure>` : '';
     return `<div class="cs">
-      <div class="cs-car" data-fade><span class="cs-car-glow" aria-hidden="true"></span>${C.hero.map((src, k) => `<figure class="cs-hp"><div><img src="${src}" alt="${shot(k)}" decoding="async"></div></figure>`).join('')}</div>
+      ${top}
       <div class="cs-intro" data-reveal><p class="cs-lead" data-split>${T(C.title)}</p><p class="cs-sum indent" data-split>${T(C.summary)}</p></div>
       <dl class="cs-det">${C.details.map(([h, v]) => `<div data-reveal><span class="rule"></span><dt data-split>${T(h)}</dt>${v.map(x => `<dd data-split>${T(x)}</dd>`).join('')}</div>`).join('')}</dl>
+      ${C.stats ? stats(C.stats) : ''}
       ${secs.map((s, k) => `<section class="cs-sec">
         <div class="cs-head" data-reveal><span class="rule"></span><p class="cs-n">${mask(pad(k + 1))}</p><div><h2 class="cs-t" data-split>${T(s.h.h2)}</h2>${s.h.sub ? `<p class="cs-sub" data-split>${T(s.h.sub)}</p>` : ''}</div></div>
-        ${s.blocks.map(b => block(b, s.h.h2)).join('')}
+        ${blocks(s)}
       </section>`).join('')}
     </div>`;
   }
