@@ -170,29 +170,24 @@
 
     about() {
       const A = S.about;
+      const box = (h, lines) => `<div class="ab-box" data-reveal><h2 class="ab-title" data-split>${esc(h)}</h2><div class="ab-text">${lines.join('')}</div></div>`;
       return `<div class="pg pg-about">
         <h1 class="sr">${esc(ui.about)}</h1>
-        <section class="row about-row" data-reveal>
-          <span class="rule"></span>
-          <p class="lbl c-a about-lbl" data-split>${esc(ui.aboutLabel)}</p>
-          <div class="about-photo"><img src="${S.portrait}" alt="${esc(ui.portraitAlt)}" decoding="async"></div>
-          <div class="about-text">${A.body.map((t, i) => `<p class="${i ? '' : 'indent'}" data-split>${T(t)}</p>`).join('')}</div>
+        <section class="ab">
+          <div class="ab-photo-box" data-reveal><div class="ab-photo"><img src="${S.portrait}" alt="${esc(ui.portraitAlt)}" decoding="async"></div></div>
+          <div class="ab-right">
+            <div class="ab-intro" data-reveal>${A.body.map(t => `<p class="indent" data-split>${T(t)}</p>`).join('')}</div>
+            <div class="ab-second">
+              <ul class="ab-svc" data-reveal>${A.services.map((s, i) => `<li><span class="num">${mask(pad(i + 1))}</span><span class="ab-title" data-split>${T(s)}</span></li>`).join('')}</ul>
+              <div class="ab-info">
+                ${box(ui.basedIn, [`<p data-split>${T(S.location)}</p>`, `<p data-split>[ ${esc(A.city)} ]</p>`])}
+                ${box(ui.credit, [`<p data-split>${esc(ui.creditText)}</p>`, `<p data-split>${esc(S.name)} ©${new Date().getFullYear()}</p>`])}
+                ${box(ui.social, [`<p>${mask(`<a class="u" href="${S.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`)}</p>`])}
+                <div data-reveal><a class="ab-cta" href="${mail}">${mask(`${icon('arrow')}<span class="u">${esc(ui.getInTouch)}</span>`)}</a></div>
+              </div>
+            </div>
+          </div>
         </section>
-        <section class="row about-row" data-reveal>
-          <span class="rule"></span>
-          <p class="lbl c-a about-lbl" data-split>${esc(ui.servicesLabel)}</p>
-          <ul class="services">${A.services.map((s, i) => `<li style="--i:${i}"><span class="num">${mask(pad(i + 1))}</span><span data-split>${T(s)}</span></li>`).join('')}</ul>
-        </section>
-        <section class="row about-row" data-reveal>
-          <span class="rule"></span>
-          <p class="lbl c-a about-lbl" data-split>${esc(ui.toolsLabel)}</p>
-          <div class="tools">${A.tools.map(([h, t]) => `<div><p class="lbl" data-split>${T(h)}</p><p data-split>${T(t)}</p></div>`).join('')}</div>
-        </section>
-        <section class="big-cta" data-reveal>
-          <a href="${mail}">${mask(`${icon('arrow')}<span class="u">${esc(ui.talk)}</span>`)}</a>
-          <span class="sub">${mask(esc(S.email))}</span>
-        </section>
-        ${footer()}
       </div>`;
     },
 
@@ -396,15 +391,16 @@
     onCleanup(() => { removeEventListener('mousemove', move); removeEventListener('scroll', scroll); cancelAnimationFrame(raf); show(null); });
   }
 
+  /* About: the sticky portrait zooms out from 1.3 to 1 over the whole scroll of the page */
   function aboutPhoto() {
-    const ph = $('.about-photo', view);
+    const ph = $('.ab-photo', view);
     if (!ph || reduce) return;
     const img = $('img', ph);
     let raf = 0;
     const upd = () => {
       raf = 0;
-      const r = ph.getBoundingClientRect();
-      const p = Math.min(Math.max((innerHeight - r.top) / (innerHeight + r.height), 0), 1);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
       img.style.setProperty('--s', (1.3 - p * 0.3).toFixed(4));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(upd); };

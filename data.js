@@ -52,11 +52,7 @@ window.SITE = {
       { en: 'Websites & landing pages', lt: 'Svetainės ir nukreipimo puslapiai' },
       { en: 'Motion & micro-interactions', lt: 'Animacijos ir mikrosąveikos' }
     ],
-    tools: [
-      [{ en: 'Plan', lt: 'Planavimas' }, 'Notion, Miro, FigJam, Maze, Hotjar'],
-      [{ en: 'Design', lt: 'Dizainas' }, 'Figma, Photoshop, Illustrator, After Effects'],
-      [{ en: 'AI', lt: 'DI' }, 'Claude, Claude Code, ChatGPT, Figma Make']
-    ]
+    city: 'Kaunas'                      // shown as [ Kaunas ] under Based in
   }
 };
 
@@ -245,7 +241,7 @@ window.UI = {
     archiveTitle: ['The', 'archive'], archiveLabel: '[ Archive ]',
     archiveIntro: 'Everything in one list: product work, websites, concepts and experiments from the last few years.',
     colProject: 'Project', colType: 'Type', colYear: 'Year',
-    aboutLabel: '[ About ]', servicesLabel: '[ Services ]', toolsLabel: '[ Tools ]', talk: 'Let’s talk',
+    basedIn: 'Based in', credit: 'Credit', creditText: 'Design and development', social: 'Social',
     portraitAlt: 'Portrait of Vilius Rudelevičius',
     visit: 'Visit website', next: 'Next project', imageOf: 'image {i} of {n}',
     open: '[ Open ]', contact: '[ Contact ]', email: 'Email :', cv: 'CV :', download: 'Download PDF', sayHello: 'say hello'
@@ -264,7 +260,7 @@ window.UI = {
     archiveTitle: ['Visas', 'archyvas'], archiveLabel: '[ Archyvas ]',
     archiveIntro: 'Viskas viename sąraše: produktų dizainas, svetainės, koncepcijos ir eksperimentai iš pastarųjų kelerių metų.',
     colProject: 'Projektas', colType: 'Tipas', colYear: 'Metai',
-    aboutLabel: '[ Apie ]', servicesLabel: '[ Paslaugos ]', toolsLabel: '[ Įrankiai ]', talk: 'Pasikalbėkime',
+    basedIn: 'Įsikūręs', credit: 'Autorius', creditText: 'Dizainas ir programavimas', social: 'Socialiniai tinklai',
     portraitAlt: 'Vilius Rudelevičius, portretas',
     visit: 'Aplankyti svetainę', next: 'Kitas projektas', imageOf: 'paveikslas {i} iš {n}',
     open: '[ Atviras pasiūlymams ]', contact: '[ Kontaktai ]', email: 'El. paštas :', cv: 'CV :', download: 'Atsisiųsti PDF', sayHello: 'parašykite'

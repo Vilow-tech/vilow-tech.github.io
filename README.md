@@ -52,7 +52,7 @@ Pirmą kartą atėjus svetainė yra tamsi. Mygtukas viršuje dešinėje, prieš 
 - Puslapių perėjimai: senas puslapis pakyla ir patamsėja, balta užuolaida su puslapio pavadinimu pakyla ir nuvažiuoja aukštyn.
 - Archyvas: užvedus ant eilutės kitos pritemsta, o tarpe tarp pavadinimo ir tipo stulpelio sklandžiai seka projekto peržiūra.
 - Kalbos keitimas: ta pati užuolaida su užrašu „Lietuviškai“ arba „English“, o puslapis lieka tas pats.
-- About: portretas mažėja nuo 1,3× iki 1× slenkant.
+- About: kairėje portretas lieka vietoje (sticky) ir slenkant iki puslapio galo mažėja nuo 1,3× iki 1×; dešinėje įžanga, sunumeruotos paslaugos, Based in / Credit / Social ir „Get in touch“. Telefone portretas yra virš teksto. Miestas po „Based in“ keičiamas `data.js` → `about.city`.
 - Mobiliai: meniu panelė iš dešinės su nuosekliai atsirandančiomis nuorodomis.
 - `prefers-reduced-motion` išjungia visas animacijas.
 

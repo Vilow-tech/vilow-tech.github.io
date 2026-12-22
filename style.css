@@ -330,27 +330,28 @@ html:not(.js) .loader{display:none}
 .apv img.is-top{animation:mediaIn .8s var(--ease) both}
 
 /* ============ about ============ */
-.pg-about{padding-top:10.4vw}   /* no visible title: the first row starts where page titles do */
-.about-row{padding-bottom:9vw}
-.about-lbl{grid-column:1/4}
-.about-photo{grid-column:4/9;height:42vw;border-radius:var(--r);overflow:hidden;background:var(--ph);opacity:0;transition:opacity 1.6s var(--ease) .2s}
-.is-in .about-photo{opacity:1}
-.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(var(--s,1.3));transform-origin:50% 40%;will-change:transform}
-.about-text{grid-column:10/13;display:flex;flex-direction:column;gap:1.2em;font-size:var(--fs-s);line-height:1.3}
-.about-text .indent{--ind:2.4vw}
-.services{grid-column:4/13;font-size:var(--fs-l);line-height:1.05;letter-spacing:-.035em}
-.services li{position:relative;list-style:none;display:flex;gap:1.3vw;align-items:baseline;padding:.32em 0}
-.services li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.6s var(--ease) calc(.2s + var(--i,0) * .08s)}
-.is-in .services li::after{transform:none}
-.services li:first-child{padding-top:0}
-.services [data-split]{flex:1}
-.services .num{font-size:var(--fs-xxs);letter-spacing:0;transform:translateY(-1.4em)}
-.tools{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gut);font-size:var(--fs-m);line-height:1.17}
-.tools .lbl{color:var(--mute);margin-bottom:.5vw}
-.big-cta{padding:7vw 0 11vw;text-align:center}
-.big-cta a{display:inline-block;font-size:clamp(40px,7.6vw,150px);line-height:1;letter-spacing:-.055em}
-.big-cta .ic{width:.62em;height:.62em;margin-right:.18em;vertical-align:.02em}
-.big-cta .sub{display:block;margin-top:1.4vw;font-size:var(--fs-xs);color:var(--mute)}
+/* Two columns: on the left a sticky portrait that zooms out slowly as the page scrolls (see aboutPhoto in app.js);
+   on the right the intro, the numbered services, Based in / Credit / Social and a large Get in touch. */
+.pg-about{padding-top:5.6vw}
+.ab{display:grid;grid-template-columns:calc(43vw - var(--pad)) minmax(0,1fr);align-items:start}
+.ab-photo-box{position:sticky;top:5.6vw;height:calc(100vh - 5.6vw);height:calc(100dvh - 5.6vw);display:flex;justify-content:center;align-items:flex-start;padding:7vw 2.5vw 2vw 0}
+.ab-photo{width:18vw;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--ph);opacity:0;transform:translateY(1rem);transition:opacity 1.7s var(--ease) .15s,transform 1.7s var(--ease) .15s}
+.ab-photo-box.is-in .ab-photo{opacity:1;transform:none}
+.ab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(var(--s,1.3));will-change:transform}
+.ab-right{display:flex;flex-direction:column;gap:12vw;padding:6.3vw 0 2vw}
+.ab-intro{display:flex;flex-direction:column;gap:3vw;font-size:2.5vw;line-height:1.17;letter-spacing:-.03em}
+.ab-intro .indent{--ind:7vw}
+.ab-second{display:flex;flex-direction:column;gap:12vw;padding-left:7vw;margin-bottom:12vw}
+.ab-title{display:block;font-size:3vw;line-height:1.1;letter-spacing:-.035em;font-weight:inherit}
+.ab-svc{display:flex;flex-direction:column;gap:1.2vw;list-style:none}
+.ab-svc li{position:relative}
+.ab-svc .num{position:absolute;left:-7vw;top:.75vw;font-size:var(--fs-xxs);line-height:1}   /* hangs on the intro's left edge */
+.ab-info{display:flex;flex-direction:column;gap:7vw}
+.ab-box{display:flex;flex-direction:column;gap:2.6vw}
+.ab-text{font-size:var(--fs-m);line-height:1.3;color:var(--mute)}
+.ab-text a{color:inherit}
+.ab-cta{display:inline-block;font-size:3vw;line-height:1.1;letter-spacing:-.035em}
+.ab-cta .ic{width:.8em;height:.8em;margin-right:.25em;vertical-align:-.02em}
 
 /* ============ project page ============ */
 .proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding-top:7.2vw}
@@ -437,16 +438,20 @@ html:not(.js) .loader{display:none}
   .arow-thumb{display:block;margin-top:3vw;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:var(--r)}
   .apv{display:none}
 
-  .pg-about{padding-top:34vw}
-  .about-row{padding-bottom:18vw}
-  .about-photo{grid-column:1/-1;grid-row:auto;height:118vw}
-  .about-text,.services,.tools{grid-column:1/-1}
-  .about-text .indent{--ind:10vw}
-  .services{font-size:7.4vw}
-  .services .num{transform:translateY(-1.1em)}
-  .tools{grid-template-columns:1fr;row-gap:6vw}
-  .big-cta{padding:12vw 0 22vw}
-  .big-cta a{font-size:13vw}
+  .pg-about{padding-top:14vw}
+  .ab{display:flex;flex-direction:column;align-items:stretch}
+  .ab-photo-box{position:static;height:auto;justify-content:flex-start;padding:20vw 0 15vw}
+  .ab-photo{width:40vw}
+  .ab-right{gap:20vw;padding:5vw 0 25vw}
+  .ab-intro{font-size:5vw;gap:7vw}
+  .ab-intro .indent{--ind:15vw}
+  .ab-second{padding-left:10vw;gap:20vw;margin-bottom:0}
+  .ab-title{font-size:7vw}
+  .ab-svc{gap:2.6vw}
+  .ab-svc .num{left:-10vw;top:1.9vw}
+  .ab-info{gap:15vw}
+  .ab-box{gap:5vw}
+  .ab-cta{font-size:9.7vw;margin-top:7vw}
 
   .proj{padding-top:28vw;row-gap:10vw}
   .proj-info{grid-column:1/-1;position:static;height:auto;padding-right:0}
@@ -475,6 +480,7 @@ html:not(.js) .loader{display:none}
   .mi,.line-in,.tt-ch,.tt-half,.tt-media,.rule,[data-fade],[data-fade] img,.menu-in{transition:none!important;transform:none!important;opacity:1!important}
   .apv img.is-top{animation:none}
   .tp.is-run .tp-panel,.tp.is-run .tp-scrim,.tp.is-run .tp-label,.stage.is-leaving{animation-duration:.01s}
-  .about-photo img{transform:none}
+  .ab-photo{opacity:1;transform:none;transition:none}
+  .ab-photo img{transform:none}
   .tg-sun,.tg-moon{transition:none!important}
 }
