@@ -73,5 +73,5 @@ sips -s format jpeg -s formatOptions 84 cover.png --out img/oftet-app/cover-scen
 
 - `Pilietiškumo pagrindai` metai archyve (įrašyta 2023, nežinojau tikslių).
 - Payra, FinoMark ir Tennico aprašymai parašyti pagal pačias svetaines; patikslink, ar tai klientų darbai, ar koncepcijos.
-- Portretas (`img/portrait-vilius.jpg`) yra 1000×1240 px. About puslapyje jis rodomas 3:4 rėmelyje, todėl šonai šiek tiek nukerpami.
+- Portretas (`img/portrait-vilius.webp`) yra 1000×1241 px iškarpa permatomu fonu (WebP su alfa kanalu). About puslapyje rodoma visa figūra; slenkant ji mažėja ir yra nukerpama tik apačioje. Keičiant nuotrauką, reikia vėl PNG/WebP su permatomu fonu; jei kitų proporcijų, pakeisti `.ab-photo` `aspect-ratio` faile `style.css`.
 - Lietuviški tekstai: perskaityk savo balsu, ypač Payra, FinoMark ir Tennico aprašymus, kurių senajame portfolio nebuvo.

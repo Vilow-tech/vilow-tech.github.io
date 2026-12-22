@@ -19,7 +19,7 @@ window.SITE = {
   cv: 'files/Vilius-Rudelevicius-CV.pdf',
   location: { en: 'Lithuania', lt: 'Lietuva' },
   timeZone: 'Europe/Vilnius',
-  portrait: 'img/portrait-vilius.jpg',
+  portrait: 'img/portrait-vilius.webp',   // cut-out with a transparent background
 
   approach: {
     en: 'I design apps and websites end to end, from the first interview to a dev-ready design system, always asking one thing: does this make a hard task feel easy?',
