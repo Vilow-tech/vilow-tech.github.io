@@ -239,7 +239,7 @@
                 <p class="proj-year" data-split>[ ${esc(p.year)} ]</p>
                 <div>
                   <div class="proj-roles"><p class="proj-type" data-split>${T(p.type)}</p>${p.roles.map(r => `<p data-split>${T(r)}</p>`).join('')}</div>
-                  <p class="proj-text indent" data-split>${T(p.text)}</p>
+                  <p class="proj-text" data-split>${T(p.text)}</p>
                   ${links.length ? `<p class="proj-link">${links.join('')}</p>` : ''}
                 </div>
               </div>

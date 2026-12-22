@@ -357,17 +357,16 @@ html:not(.js) .loader{display:none}
 
 /* ============ project page ============ */
 .proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding-top:7.2vw}
-.proj-info{grid-column:1/6;position:sticky;top:7.2vw;height:calc(100vh - 7.2vw - var(--pad));display:flex;flex-direction:column;justify-content:space-between;padding-right:3vw;padding-bottom:.2vw}
-.proj-top{display:flex;gap:1.1vw;align-items:baseline}
-.proj-n{font-size:var(--fs-xxs)}
-.proj-title{font-size:var(--fs-l);line-height:1.02;letter-spacing:-.04em;font-weight:430}
-.proj-mid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:var(--gut);margin-top:3vw}
-.proj-year{font-size:var(--fs-xs)}
-.proj-roles{font-size:var(--fs-xs);color:var(--mute);margin-bottom:1.6vw}
-.proj-roles .proj-type{color:var(--ink)}
-.proj-text{font-size:var(--fs-s);line-height:1.3}
-.proj-text.indent{--ind:3vw}
-.proj-link{margin-top:1.6vw;display:flex;flex-wrap:wrap;gap:.5em 1.6vw}
+/* Left column, as in the reference: every text at the top bar's size and weight (18px on a 1440px screen),
+   a 4vw title, year | details at 1.2fr 2fr, 2vw between roles, text and links, 2vw below "Next project". */
+.proj-info{grid-column:1/6;align-self:start;position:sticky;top:7.2vw;min-height:calc(100vh - 7.2vw);display:flex;flex-direction:column;justify-content:space-between;padding-right:1.25vw;padding-bottom:2vw;font-size:var(--fs-hdr);font-weight:500;line-height:1.2}
+.proj-top{display:flex;gap:1.1vw;align-items:baseline;margin-top:1.5vw}
+.proj-n{font-size:var(--fs-xxs);font-weight:420}
+.proj-title{font-size:4vw;line-height:1.15;letter-spacing:-.04em;font-weight:430}
+.proj-mid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);margin-top:6vw}
+.proj-mid > div{display:flex;flex-direction:column;gap:2vw}
+.proj-link{display:flex;flex-wrap:wrap;gap:.3em 1.6vw}
+.proj-info .cta{font-size:inherit}
 .proj-next-wrap{margin-top:3vw}
 .proj-imgs{grid-column:6/13;display:flex;flex-direction:column;gap:var(--gut)}
 .proj-img{border-radius:var(--r);overflow:hidden;background:var(--ph)}
@@ -494,17 +493,16 @@ html:not(.js) .loader{display:none}
   .ab-box{gap:5vw}
   .ab-cta{font-size:9.7vw;margin-top:7vw}
 
-  .proj{padding-top:28vw;row-gap:10vw}
-  .proj-info{grid-column:1/-1;position:static;height:auto;padding-right:0}
+  .proj{padding-top:28vw;row-gap:20vw}
+  .proj-info{grid-column:1/-1;position:static;min-height:0;padding-right:0;padding-bottom:0}
   .proj-top{gap:3vw}
-  .proj-title{font-size:9.4vw}
-  .proj-mid{grid-template-columns:1fr;margin-top:8vw;gap:4vw}
-  .proj-roles{margin-bottom:5vw}
-  .proj-text.indent{--ind:10vw}
+  .proj-title{font-size:10vw}
+  .proj-mid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-top:15vw}
+  .proj-mid > div{gap:7vw}
   .proj-imgs{grid-column:1/-1}
   .proj-info .proj-next-wrap{display:none}
   .proj-end{margin-top:16vw}
-  .proj-link{gap:3vw 6vw}
+  .proj-link{gap:2vw 6vw}
 
   .cs{grid-column:1/-1}
   .cs-strip{margin-left:calc(var(--pad) * -1)}
