@@ -39,10 +39,6 @@ window.SITE = {
       {
         en: 'Before that I designed the Palanga resort fee portal, where hotels and hosts declare and pay a municipal fee, and a learning platform for 9th and 10th grade students.',
         lt: 'Prieš tai sukūriau Palangos kurortinės rinkliavos portalą, kuriame viešbučiai ir nakvynės teikėjai deklaruoja ir sumoka savivaldybės rinkliavą, bei mokymosi platformą 9–10 klasių mokiniams.'
-      },
-      {
-        en: 'I like the unglamorous part of design: the edge cases, the empty states, the form that a person opens twelve times a year and still understands.',
-        lt: 'Man patinka neblizganti dizaino pusė: kraštutiniai atvejai, tušti ekranai ir forma, kurią žmogus atsidaro dvylika kartų per metus ir vis tiek supranta.'
       }
     ],
     services: [
