@@ -283,7 +283,7 @@ window.CASES = {
         ]
       },
       { img: 'img/oftet-app/design-system-1.jpg', w: 1600, h: 1221 },
-      { img: 'img/oftet-app/design-system-2.jpg', w: 1600, h: 1221 },
+      { img: 'img/oftet-app/design-system-2.jpg', w: 1600, h: 1217 },
       {
         h2: { en: 'Key design', lt: 'Pagrindiniai sprendimai' },
         sub: { en: 'Each screen answers one question: does this get a decision made faster?', lt: 'Kiekvienas ekranas atsako į vieną klausimą: ar tai padeda greičiau priimti sprendimą?' }
@@ -305,7 +305,7 @@ window.CASES = {
           { en: 'The first minute decides whether someone stays. Onboarding has to say what Oftet is, split candidates from employers, get permissions and an account, and still reach a real job video fast. Each role has its own path after the role choice.', lt: 'Pirmoji minutė nulemia, ar žmogus liks. Įvadas turi paaiškinti, kas yra Oftet, atskirti kandidatus nuo darbdavių, gauti leidimus ir paskyrą ir vis tiek greitai parodyti tikrą darbo vaizdo įrašą. Po vaidmens pasirinkimo kiekvienas vaidmuo turi savo kelią.' }
         ]
       },
-      { img: 'img/oftet-app/onboarding.jpg', w: 1600, h: 746 },
+      { img: 'img/oftet-app/onboarding.jpg', w: 1600, h: 736 },
       {
         h2: { en: 'Home feed', lt: 'Pagrindinis srautas' },
         sub: { en: 'Every job opens as a video', lt: 'Kiekvienas darbas atsidaro kaip vaizdo įrašas' }
@@ -333,8 +333,8 @@ window.CASES = {
           { en: 'Tapping Apply checks one thing: does this person already have a profile card? If not, a four-step setup builds one. If they do, applying takes a single screen.', lt: 'Paspaudus „Kandidatuoti“ tikrinamas vienas dalykas: ar žmogus jau turi profilio kortelę? Jei ne, ją sukuria keturių žingsnių eiga. Jei turi, kandidatuoti užtenka vieno ekrano.' }
         ]
       },
-      { img: 'img/oftet-app/apply-1.jpg', w: 1600, h: 746 },
-      { img: 'img/oftet-app/apply-2.jpg', w: 1600, h: 746 },
+      { img: 'img/oftet-app/apply-1.jpg', w: 1600, h: 736 },
+      { img: 'img/oftet-app/apply-2.jpg', w: 1600, h: 736 },
       {
         h2: { en: 'Discovery', lt: 'Paieška' },
         sub: { en: 'Find work by place, not only by keyword', lt: 'Darbų paieška pagal vietą, ne tik pagal raktažodį' }
@@ -368,7 +368,7 @@ window.CASES = {
           { en: 'Boost is the candidate’s paid feature. Instead of waiting to be found in the feed, a candidate sends a video or CV straight to the companies they choose. A paid feature has to answer three questions before the Pay button: what am I sending, who gets it, and what does it cost?', lt: 'Iškėlimas – mokama kandidato funkcija. Užuot laukęs, kol bus rastas sraute, kandidatas siunčia vaizdo įrašą ar CV tiesiai pasirinktoms įmonėms. Mokama funkcija prieš mokėjimo mygtuką turi atsakyti į tris klausimus: ką siunčiu, kas tai gaus ir kiek tai kainuoja?' }
         ]
       },
-      { img: 'img/oftet-app/boost.jpg', w: 1600, h: 816 },
+      { img: 'img/oftet-app/boost.jpg', w: 1600, h: 804 },
       {
         h2: { en: 'In the live app', lt: 'Veikiančioje programėlėje' },
         sub: { en: 'Daily sessions tripled in September', lt: 'Rugsėjį kasdienių sesijų padaugėjo tris kartus' }
@@ -388,7 +388,7 @@ window.CASES = {
           { value: 608, suffix: ' s', text: { en: 'Avg session', lt: 'Vid. sesija' } }
         ]
       },
-      { img: 'img/oftet-app/analytics.jpg', w: 1600, h: 582 },
+      { img: 'img/oftet-app/analytics.jpg', w: 1600, h: 572 },
       { h2: { en: 'What I learned', lt: 'Ko išmokau' } },
       {
         p: [
