@@ -31,10 +31,6 @@ window.SITE = {
   },
 
   about: {
-    intro: {
-      en: 'I’m Vilius, a product designer who turns complex rules into simple screens.',
-      lt: 'Esu Vilius, produkto dizaineris, kuris sudėtingas taisykles paverčia paprastais ekranais.'
-    },
     body: [
       {
         en: 'For more than four years I have been designing apps, portals and websites. Right now I am designing Oftet, a video job marketplace, from zero to the App Store.',

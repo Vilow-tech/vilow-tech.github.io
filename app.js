@@ -171,7 +171,7 @@
     about() {
       const A = S.about;
       return `<div class="pg pg-about">
-        <section class="about-head" data-reveal="hero" data-delay=".25"><h1 class="about-intro indent" data-split>${T(A.intro)}</h1></section>
+        <h1 class="sr">${esc(ui.about)}</h1>
         <section class="row about-row" data-reveal>
           <span class="rule"></span>
           <p class="lbl c-a about-lbl" data-split>${esc(ui.aboutLabel)}</p>

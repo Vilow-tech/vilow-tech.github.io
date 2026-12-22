@@ -330,8 +330,7 @@ html:not(.js) .loader{display:none}
 .apv img.is-top{animation:mediaIn .8s var(--ease) both}
 
 /* ============ about ============ */
-.about-head{padding-top:12vw;padding-bottom:8vw}
-.about-intro{--ind:12vw;font-size:clamp(30px,4.55vw,92px);line-height:1;letter-spacing:-.045em;font-weight:420;max-width:84vw}
+.pg-about{padding-top:10.4vw}   /* no visible title: the first row starts where page titles do */
 .about-row{padding-bottom:9vw}
 .about-lbl{grid-column:1/4}
 .about-photo{grid-column:4/9;height:42vw;border-radius:var(--r);overflow:hidden;background:var(--ph);opacity:0;transition:opacity 1.6s var(--ease) .2s}
@@ -438,8 +437,7 @@ html:not(.js) .loader{display:none}
   .arow-thumb{display:block;margin-top:3vw;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:var(--r)}
   .apv{display:none}
 
-  .about-head{padding-top:34vw;padding-bottom:14vw}
-  .about-intro{--ind:16vw;font-size:9.6vw}
+  .pg-about{padding-top:34vw}
   .about-row{padding-bottom:18vw}
   .about-photo{grid-column:1/-1;grid-row:auto;height:118vw}
   .about-text,.services,.tools{grid-column:1/-1}
