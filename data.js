@@ -70,7 +70,7 @@ window.PROJECTS = [
     },
     link: 'https://www.oftet.com/',
     cover: { src: 'img/oftet-app/cover-scene.jpg', fit: 'cover' },   /* rendered from cover.webp, see README */
-    images: ['img/oftet-app/home-feed.jpg', 'img/oftet-app/onboarding.jpg', 'img/oftet-app/key-1.jpg', 'img/oftet-app/apply-1.jpg', 'img/oftet-app/discovery.jpg', 'img/oftet-app/design-system-1.jpg', 'img/oftet-app/wireframes-1.jpg', 'img/oftet-app/messages.jpg', 'img/oftet-app/user-flow.jpg']
+    stores: { ios: 'https://apps.apple.com/lt/app/oftet-video-job-platform/id6736522099', android: 'https://play.google.com/store/apps/details?id=com.oftet.app' }   // the page itself is the case study in CASES below
   },
   {
     id: 'oftet-web',
@@ -171,6 +171,239 @@ window.SELECTED = ['oftet-app', 'oftet-web', 'palanga', 'payra'];
 /* Archive list. project: an id from PROJECTS makes the row a link. */
 /* Tech stack on the home page, above Selected work (taken from the portfolio-motion site).
    Each tool has an inline SVG logo, or `sym`: short text drawn in its place. */
+/* Case studies shown on a project page instead of its image column (see caseStudy in app.js), keyed by project id.
+   hero: app screens in the strip that drifts sideways; details: [heading, [lines]].
+   story, read top to bottom: { h2, sub? } starts a numbered section; { p: [text or { quote }] };
+   { list: [[label, text] or text] }; { img, w, h, narrow? } (narrow: square shots at text width);
+   { pair: [img, img] }; { stats: [{ value, pre?, suffix?, group?, text }] } count up when shown.
+   Ported from the portfolio-motion project (cases.js + cases-lt.js). */
+window.CASES = {
+  'oftet-app': {
+    title: { en: 'Oftet: hiring built around a two-minute video', lt: 'Oftet: įdarbinimas, sukurtas aplink dviejų minučių vaizdo įrašą' },
+    summary: { en: 'Oftet is the revolutionary video-first job platform. Discover your next career move or find the perfect candidate with a swipe.', lt: 'Oftet – revoliucinė vaizdo įrašais paremta darbo platforma. Raskite kitą karjeros žingsnį ar tinkamą kandidatą vienu perbraukimu.' },
+    hero: [
+      'img/oftet-app/screens/1.jpg',
+      'img/oftet-app/screens/2.jpg',
+      'img/oftet-app/screens/3.jpg',
+      'img/oftet-app/screens/4.jpg',
+      'img/oftet-app/screens/5.jpg',
+      'img/oftet-app/screens/6.jpg',
+      'img/oftet-app/screens/7.jpg'
+    ],
+    details: [
+      [{ en: 'Role', lt: 'Vaidmuo' }, ['UX/UI', { en: 'Product Designer', lt: 'Produkto dizaineris' }]],
+      [{ en: 'Timeline', lt: 'Trukmė' }, [{ en: 'Under 4 months', lt: 'Mažiau nei 4 mėnesiai' }, '2025']],
+      [
+        { en: 'Team', lt: 'Komanda' },
+        [{ en: 'Founder', lt: 'Įkūrėjas' }, { en: '2 developers', lt: '2 programuotojai' }]
+      ],
+      [{ en: 'Tools', lt: 'Įrankiai' }, ['Figma, Maze, Trello, Slack']]
+    ],
+    story: [
+      { h2: { en: 'Introduction', lt: 'Įvadas' } },
+      {
+        p: [
+          { en: 'When I joined the startup Oftet, the company was in an early stage of expansion, aiming to create a new kind of job search and hiring platform. This created a need for a product that would be simple, innovative, and user-friendly — especially given that, these days, both job seekers and employers face real challenges throughout the process.', lt: 'Kai prisijungiau prie startuolio Oftet, įmonė buvo ankstyvoje plėtros stadijoje ir siekė sukurti naujo tipo darbo paieškos ir įdarbinimo platformą. Reikėjo produkto, kuris būtų paprastas, inovatyvus ir patogus – juolab kad šiandien tiek darbo ieškantieji, tiek darbdaviai susiduria su tikrais iššūkiais viso proceso metu.' },
+          { en: 'Job seekers often struggle to stand out beyond a static CV, while employers spend significant time screening candidates before ever seeing how they actually communicate or fit their team culture. Oftet’s answer to this was a video-first approach to job matching — letting candidates show their personality and motivation upfront, and giving employers a faster, more authentic way to evaluate fit.', lt: 'Darbo ieškantiems dažnai sunku išsiskirti statišku CV, o darbdaviai daug laiko skiria kandidatų atrankai, dar nematę, kaip šie iš tikrųjų bendrauja ir ar tiks komandos kultūrai. Oftet atsakymas – vaizdo įrašais paremtas darbo ir kandidatų suderinimas: kandidatai iš karto parodo savo asmenybę ir motyvaciją, o darbdaviai gauna greitesnį ir tikresnį būdą įvertinti tinkamumą.' },
+          { en: 'As the product’s designer, I was responsible for the end-to-end UX/UI — from early concept and user research through to the design system and interactive prototypes — working closely with the founding team to shape both the candidate and employer experience.', lt: 'Kaip produkto dizaineris buvau atsakingas už visą UX/UI – nuo ankstyvos koncepcijos ir vartotojų tyrimų iki dizaino sistemos ir interaktyvių prototipų – glaudžiai dirbdamas su įkūrėjų komanda, kad suformuotume ir kandidato, ir darbdavio patirtį.' }
+        ]
+      },
+      { h2: { en: 'Problem statement', lt: 'Problema' } },
+      {
+        p: [
+          { en: 'A CV is a poor proxy for whether someone will actually fit a job. It’s especially poor in the roles Oftet focuses on first — kitchen staff, retail, delivery, hospitality — where the deciding factor is rarely a bullet-pointed skill and almost always something you’d only sense by talking to the person: reliability, attitude under pressure, whether they’d get along with the existing crew.', lt: 'CV prastai parodo, ar žmogus iš tikrųjų tiks darbui. Ypač prastai – pozicijose, nuo kurių Oftet pradeda: virtuvės darbuotojai, prekyba, pristatymas, svetingumas. Čia lemia retai sąraše surašytas įgūdis, o beveik visada tai, ką pajustum tik pasikalbėjęs su žmogumi: patikimumas, požiūris spaudimo metu, ar jis sutars su esama komanda.' },
+          { en: 'Candidates can’t show how they talk about their work on a PDF, and employers can’t sense personality, motivation, or workplace culture fit until the first interview — by which point both sides have already spent the time getting there. For roles with high turnover and thin margins, that upfront cost is exactly what keeps positions unfilled longer than they need to be.', lt: 'Kandidatai PDF faile negali parodyti, kaip kalba apie savo darbą, o darbdaviai negali pajusti asmenybės, motyvacijos ar tinkamumo darbo kultūrai iki pirmojo pokalbio – o tada abi pusės jau būna sugaišusios laiko. Pozicijose su didele kaita ir mažomis maržomis būtent ši pradinė kaina ir lemia, kad vietos lieka neužpildytos ilgiau nei reikia.' },
+          { en: 'Oftet tries to move that signal earlier in the funnel: candidates record a Video CV, or a faster Fast CV when they want something lighter-weight, instead of writing one. Employers browse a feed the way they’d browse a social app — swiping through people, not parsing keyword-matched resumes — before either side commits to a real conversation.', lt: 'Oftet stengiasi šį signalą perkelti į ankstesnį etapą: kandidatai įrašo vaizdo CV arba greitesnį „Greitąjį CV“, kai nori kažko paprastesnio, užuot rašę CV. Darbdaviai naršo srautą taip, kaip naršytų socialinį tinklą – perbraukdami žmones, o ne narpliodami pagal raktažodžius atrinktus gyvenimo aprašymus – dar prieš abiem pusėms pradedant tikrą pokalbį.' }
+        ]
+      },
+      { h2: { en: 'Solution', lt: 'Sprendimas' } },
+      {
+        p: [
+          { en: 'Oftet replaces the written CV with a short video and turns the employer’s search into a feed — a candidate records a Video CV instead of writing one, and an employer picks the right fit in seconds by scanning cards, not reading profiles.', lt: 'Oftet rašytinį CV pakeičia trumpu vaizdo įrašu, o darbdavio paiešką paverčia srautu: kandidatas įrašo vaizdo CV vietoje rašytinio, o darbdavys per kelias sekundes išsirenka tinkamą žmogų, peržvelgdamas korteles, o ne skaitydamas profilius.' }
+        ]
+      },
+      { h2: { en: 'Research & discovery', lt: 'Tyrimai ir atradimai' } },
+      {
+        p: [
+          { en: 'If recording yourself talking feels awkward, the entire Video CV premise fails at the first step — so before drawing it, I treated that screen as a research question, not a UI one.', lt: 'Jei kalbėti į kamerą nepatogu, visa vaizdo CV idėja žlunga pačiame pirmame žingsnyje. Todėl prieš piešdamas šį ekraną, jį laikiau tyrimo, o ne sąsajos klausimu.' },
+          { en: 'Across candidates and employers, the underlying job-to-be-done was consistent: get a read on fit without spending the time a written application or a full interview demands. Candidates wanted to be judged as a person, fast. Employers wanted to triage a stack of applicants in seconds, not minutes.', lt: 'Tiek kandidatams, tiek darbdaviams pagrindinė užduotis buvo ta pati: suprasti, ar tinka, neskiriant laiko, kurio reikalauja rašytinė paraiška ar pilnas pokalbis. Kandidatai norėjo, kad juos greitai įvertintų kaip žmones. Darbdaviai norėjo atsirinkti kandidatus per sekundes, o ne minutes.' }
+        ]
+      },
+      {
+        list: [
+          [
+            { en: 'Interviews & usability testing', lt: 'Interviu ir naudojimo testavimas' },
+            { en: 'Wrote a Lithuanian-language interview script and a usability-testing template specifically for the Video CV recording flow. Ran 10 in-person interviews, watching each person use the app live rather than relying on self-reported feedback, and mapped friction points through affinity mapping afterward.', lt: 'Parengiau interviu scenarijų lietuvių kalba ir naudojimo testavimo šabloną būtent vaizdo CV įrašymo srautui. Atlikau 10 interviu gyvai, stebėdamas, kaip kiekvienas žmogus naudoja programėlę, o ne pasikliaudamas jų pačių atsiliepimais, ir po to giminingumo žemėlapiu sudėliojau trukdžius.' }
+          ],
+          [
+            { en: 'Jobs-to-be-done', lt: 'Atliekamos užduotys (Jobs-to-be-done)' },
+            { en: 'Interviews on both sides converged on one job: get a read on fit without the time a written application or a full interview demands. That framed every decision downstream, from the skippable recording flow to the employer’s feed.', lt: 'Interviu abiejose pusėse susivedė į vieną užduotį: suprasti, ar tinka, neskiriant laiko rašytinei paraiškai ar pilnam pokalbiui. Tai nulėmė kiekvieną tolesnį sprendimą – nuo praleidžiamo įrašymo srauto iki darbdavio srauto.' }
+          ]
+        ]
+      },
+      { img: 'img/oftet-app/research-1.jpg', w: 1600, h: 1084 },
+      { img: 'img/oftet-app/research-2.jpg', w: 1600, h: 1063 },
+      {
+        h2: { en: 'App structure', lt: 'Programėlės struktūra' },
+        sub: { en: 'One app, two very different maps.', lt: 'Viena programėlė, du labai skirtingi žemėlapiai.' }
+      },
+      {
+        p: [
+          { en: 'Candidates and employers barely share any screens — the only thing connecting the two sides is the Video CV itself, moving from one map into the other.', lt: 'Kandidatai ir darbdaviai beveik nesidalija ekranais – abi puses sieja tik pats vaizdo CV, keliaujantis iš vieno žemėlapio į kitą.' }
+        ]
+      },
+      { img: 'img/oftet-app/app-structure.jpg', w: 1600, h: 1521 },
+      { h2: { en: 'User flow', lt: 'Vartotojo srautas' } },
+      {
+        p: [
+          { en: 'The one flow most of the redesign hangs off: going from a job card to a submitted application without breaking away to shoot a video from scratch every time — and its mirror image on the employer side, turning a video into a live job advert, with Boost as an optional branch rather than a blocking step.', lt: 'Srautas, ant kurio laikosi didžioji dalis pertvarkymo: nuo darbo kortelės iki pateiktos paraiškos, nereikalaujant kaskart filmuoti vaizdo įrašo iš naujo. Ir jo atspindys darbdavio pusėje – vaizdo įrašo pavertimas veikiančiu darbo skelbimu, kur iškėlimas yra pasirenkama šaka, o ne privalomas žingsnis.' }
+        ]
+      },
+      { img: 'img/oftet-app/user-flow.jpg', w: 1600, h: 1106 },
+      {
+        h2: { en: 'Wireframes & prototyping', lt: 'Vielos rėmeliai ir prototipai' },
+        sub: { en: 'Every flow starts low-fidelity, on purpose.', lt: 'Kiekvienas srautas sąmoningai pradedamas nuo eskizo.' }
+      },
+      {
+        p: [
+          { en: 'Wireframes first means the review conversation with leadership is about the flow and its edge cases, not button colors. The candidate and employer sides below cover eight sections between them — onboarding, video recording, the main feed, chat, business profile, Boost, and settings.', lt: 'Vielos rėmeliai pirmiausia reiškia, kad peržiūroje su vadovais kalbama apie srautą ir kraštutinius atvejus, o ne apie mygtukų spalvas. Žemiau esančios kandidato ir darbdavio pusės kartu apima aštuonias dalis: įvadą, vaizdo įrašymą, pagrindinį srautą, pokalbius, verslo profilį, iškėlimą ir nustatymus.' }
+        ]
+      },
+      {
+        pair: [
+          { img: 'img/oftet-app/wireframes-1.jpg', w: 1600, h: 1600 },
+          { img: 'img/oftet-app/wireframes-2.jpg', w: 1600, h: 1600 }
+        ]
+      },
+      { h2: { en: 'Design system', lt: 'Dizaino sistema' } },
+      {
+        p: [
+          { en: 'A component library of 120 elements, color tokens, and a typography scale. All built as a single Figma page appropriate for an early-stage product.', lt: '120 elementų komponentų biblioteka, spalvų žetonai ir tipografijos skalė. Viskas sudėta į vieną Figma puslapį, tinkantį ankstyvos stadijos produktui.' },
+          { en: 'The system was designed to grow with the product, not ahead of it.', lt: 'Sistema sukurta augti kartu su produktu, o ne jį aplenkti.' }
+        ]
+      },
+      { img: 'img/oftet-app/design-system-1.jpg', w: 1600, h: 1221 },
+      { img: 'img/oftet-app/design-system-2.jpg', w: 1600, h: 1221 },
+      {
+        h2: { en: 'Key design', lt: 'Pagrindiniai sprendimai' },
+        sub: { en: 'Each screen answers one question: does this get a decision made faster?', lt: 'Kiekvienas ekranas atsako į vieną klausimą: ar tai padeda greičiau priimti sprendimą?' }
+      },
+      {
+        p: [
+          { en: 'For the candidate, that’s “will this be seen.” For the employer, it’s “can I tell if this person’s worth a message.” Everything else in the UI is in service of one of those two.', lt: 'Kandidatui tai „ar mane pamatys“. Darbdaviui – „ar suprasiu, ar šiam žmogui verta parašyti“. Visa kita sąsajoje tarnauja vienam iš šių dviejų klausimų.' }
+        ]
+      },
+      {
+        pair: [{ img: 'img/oftet-app/key-1.jpg', w: 1600, h: 1600 }, { img: 'img/oftet-app/key-2.jpg', w: 1600, h: 1600 }]
+      },
+      {
+        h2: { en: 'Onboarding', lt: 'Pradžia' },
+        sub: { en: 'What Oftet does, then permissions', lt: 'Kas yra Oftet, o tada leidimai' }
+      },
+      {
+        p: [
+          { en: 'The first minute decides whether someone stays. Onboarding has to say what Oftet is, split candidates from employers, get permissions and an account, and still reach a real job video fast. Each role has its own path after the role choice.', lt: 'Pirmoji minutė nulemia, ar žmogus liks. Įvadas turi paaiškinti, kas yra Oftet, atskirti kandidatus nuo darbdavių, gauti leidimus ir paskyrą ir vis tiek greitai parodyti tikrą darbo vaizdo įrašą. Po vaidmens pasirinkimo kiekvienas vaidmuo turi savo kelią.' }
+        ]
+      },
+      { img: 'img/oftet-app/onboarding.jpg', w: 1600, h: 746 },
+      {
+        h2: { en: 'Home feed', lt: 'Pagrindinis srautas' },
+        sub: { en: 'Every job opens as a video', lt: 'Kiekvienas darbas atsidaro kaip vaizdo įrašas' }
+      },
+      {
+        p: [
+          { en: 'The home feed works like the short-video apps people already use every day. Each ad fills the screen. The facts a job seeker checks first sit on top of the video: city, company, role and salary, always marked net or gross. Actions live in one rail on the right, within thumb reach.', lt: 'Pagrindinis srautas veikia kaip trumpųjų vaizdo įrašų programėlės, kuriomis žmonės jau naudojasi kasdien. Kiekvienas skelbimas užpildo ekraną. Faktai, kuriuos darbo ieškantis žmogus tikrina pirmiausia, yra ant vaizdo įrašo: miestas, įmonė, pareigos ir atlyginimas, visada pažymėtas kaip neto ar bruto. Veiksmai sudėti viename stulpelyje dešinėje, pasiekiami nykščiu.' }
+        ]
+      },
+      {
+        list: [
+          { en: 'Salary is on the first screen, never behind a tap', lt: 'Atlyginimas matomas pirmame ekrane, niekada ne po paspaudimu' },
+          { en: 'Apply, Chat, Save and Share stay in the same place on every ad', lt: 'Kandidatuoti, Pokalbis, Išsaugoti ir Dalintis yra toje pačioje vietoje kiekviename skelbime' },
+          { en: 'The full description slides up over the video, so you keep your place in the feed', lt: 'Visas aprašymas iškyla virš vaizdo įrašo, todėl neprarandate vietos sraute' },
+          { en: 'The company logo opens the employer page', lt: 'Įmonės logotipas atidaro darbdavio puslapį' }
+        ]
+      },
+      { img: 'img/oftet-app/home-feed.jpg', w: 1600, h: 1600, narrow: true },
+      {
+        h2: { en: 'Apply flow', lt: 'Kandidatavimas' },
+        sub: { en: 'Two paths, depending on what you already have', lt: 'Du keliai, priklausomai nuo to, ką jau turite' }
+      },
+      {
+        p: [
+          { en: 'Tapping Apply checks one thing: does this person already have a profile card? If not, a four-step setup builds one. If they do, applying takes a single screen.', lt: 'Paspaudus „Kandidatuoti“ tikrinamas vienas dalykas: ar žmogus jau turi profilio kortelę? Jei ne, ją sukuria keturių žingsnių eiga. Jei turi, kandidatuoti užtenka vieno ekrano.' }
+        ]
+      },
+      { img: 'img/oftet-app/apply-1.jpg', w: 1600, h: 746 },
+      { img: 'img/oftet-app/apply-2.jpg', w: 1600, h: 746 },
+      {
+        h2: { en: 'Discovery', lt: 'Paieška' },
+        sub: { en: 'Find work by place, not only by keyword', lt: 'Darbų paieška pagal vietą, ne tik pagal raktažodį' }
+      },
+      {
+        p: [
+          { en: 'The map shows job adverts as pins around you, and “Play all” turns every job in view (129 in this example) into a feed. Filters cover what matters for these roles: country, cities with a search radius, job area, schedule and salary type. Each company has a page with video stories, open adverts and facts such as size and age.', lt: 'Žemėlapyje darbo skelbimai rodomi kaip smeigtukai aplink jus, o „Leisti visus“ visus matomus darbus (šiame pavyzdyje – 129) paverčia srautu. Filtrai apima tai, kas šioms pozicijoms svarbu: šalį, miestus su paieškos spinduliu, darbo sritį, grafiką ir atlyginimo tipą. Kiekviena įmonė turi puslapį su vaizdo istorijomis, aktyviais skelbimais ir faktais, pavyzdžiui, dydžiu ir amžiumi.' }
+        ]
+      },
+      { img: 'img/oftet-app/discovery.jpg', w: 1600, h: 1600, narrow: true },
+      {
+        h2: { en: 'Messages', lt: 'Žinutės' },
+        sub: { en: 'Keeping the job in the conversation', lt: 'Darbas lieka pokalbio centre' }
+      },
+      {
+        p: [
+          { en: 'Messages is where an application or a question about a job turns into a real conversation. A candidate may talk to several employers at once, so the section has to answer two questions quickly: which job is this about, and what needs a reply?', lt: 'Žinutėse paraiška ar klausimas apie darbą virsta tikru pokalbiu. Kandidatas gali bendrauti su keliais darbdaviais vienu metu, todėl ši dalis turi greitai atsakyti į du klausimus: apie kurį darbą kalbama ir į ką reikia atsakyti?' },
+          { en: 'The inbox is organised around the job. Each row leads with the company logo and the role, followed by the date, a message preview and an unread count. Lidl appears twice in the list, and the role titles, Seller and Hall worker, tell the two conversations apart.', lt: 'Pašto dėžutė sutvarkyta pagal darbą. Kiekvienoje eilutėje pirmiausia matomas įmonės logotipas ir pareigos, tada data, žinutės pradžia ir neperskaitytų skaičius. Lidl sąraše atsiranda du kartus, o pareigos – Pardavėjas ir Salės darbuotojas – atskiria šiuos du pokalbius.' },
+          { en: 'Filters stay simple. All, Applications and Unread sit above one shared list, so candidates can narrow the view without learning separate inboxes.', lt: 'Filtrai paprasti. Visi, Paraiškos ir Neperskaityti yra virš vieno bendro sąrašo, todėl kandidatai gali susiaurinti vaizdą nemokydami atskirų dėžučių.' },
+          { en: 'Company and person are both visible. The header shows the company, while each reply shows the recruiter’s name and photo. The candidate knows who they are dealing with on both levels.', lt: 'Matoma ir įmonė, ir žmogus. Antraštėje rodoma įmonė, o kiekviename atsakyme – atrankos specialisto vardas ir nuotrauka. Kandidatas žino, su kuo bendrauja abiem lygmenimis.' },
+          { en: 'The composer stays clean. Secondary actions sit in bottom sheets: “+” for Add file and Add video, “...” for Mute, Mark as unread, Report and Delete. Delete is the only red action, which sets it apart from the others.', lt: 'Rašymo laukas lieka švarus. Papildomi veiksmai yra apatiniuose languose: „+“ – Pridėti failą ir Pridėti vaizdo įrašą, „...“ – Nutildyti, Pažymėti kaip neperskaitytą, Pranešti ir Ištrinti. Ištrinti – vienintelis raudonas veiksmas, kuris išsiskiria iš kitų.' }
+        ]
+      },
+      { img: 'img/oftet-app/messages.jpg', w: 1600, h: 1600, narrow: true },
+      {
+        h2: { en: 'Boost', lt: 'Iškėlimas' },
+        sub: { en: 'Paying to reach the right employers', lt: 'Mokama galimybė pasiekti tinkamus darbdavius' }
+      },
+      {
+        p: [
+          { en: 'Boost is the candidate’s paid feature. Instead of waiting to be found in the feed, a candidate sends a video or CV straight to the companies they choose. A paid feature has to answer three questions before the Pay button: what am I sending, who gets it, and what does it cost?', lt: 'Iškėlimas – mokama kandidato funkcija. Užuot laukęs, kol bus rastas sraute, kandidatas siunčia vaizdo įrašą ar CV tiesiai pasirinktoms įmonėms. Mokama funkcija prieš mokėjimo mygtuką turi atsakyti į tris klausimus: ką siunčiu, kas tai gaus ir kiek tai kainuoja?' }
+        ]
+      },
+      { img: 'img/oftet-app/boost.jpg', w: 1600, h: 816 },
+      {
+        h2: { en: 'In the live app', lt: 'Veikiančioje programėlėje' },
+        sub: { en: 'Daily sessions tripled in September', lt: 'Rugsėjį kasdienių sesijų padaugėjo tris kartus' }
+      },
+      {
+        p: [
+          { en: 'Google Analytics 4 for the live Oftet app. In the last 28 days 1,579 people used it. The average session lasted about 10 minutes and covered almost 10 screens. Daily sessions rose from about 51 in July and August to about 157 in the last four weeks.', lt: 'Google Analytics 4 duomenys apie veikiančią Oftet programėlę. Per paskutines 28 dienas ja naudojosi 1 579 žmonės. Vidutinė sesija truko apie 10 minučių ir apėmė beveik 10 ekranų. Kasdienių sesijų padaugėjo nuo maždaug 51 liepą ir rugpjūtį iki maždaug 157 per paskutines keturias savaites.' }
+        ]
+      },
+      {
+        stats: [
+          { value: 1579, group: true, text: { en: 'Active users', lt: 'Aktyvūs vartotojai' } },
+          { value: 1399, group: true, text: { en: 'New users', lt: 'Nauji vartotojai' } },
+          { value: 4398, group: true, text: { en: 'Sessions', lt: 'Sesijos' } },
+          { value: 43630, group: true, text: { en: 'Screen views', lt: 'Ekrano peržiūros' } },
+          { value: 67.8, suffix: '%', text: { en: 'Engagement rate', lt: 'Įsitraukimo rodiklis' } },
+          { value: 608, suffix: ' s', text: { en: 'Avg session', lt: 'Vid. sesija' } }
+        ]
+      },
+      { img: 'img/oftet-app/analytics.jpg', w: 1600, h: 582 },
+      { h2: { en: 'What I learned', lt: 'Ko išmokau' } },
+      {
+        p: [
+          { en: 'I joined the startup at an early stage, when the product direction could still change and the team needed to move quickly. The challenge was building an app that would remain valuable with or without the wearable.', lt: 'Prie startuolio prisijungiau ankstyvoje stadijoje, kai produkto kryptis dar galėjo keistis, o komandai reikėjo judėti greitai. Iššūkis buvo sukurti programėlę, kuri išliktų vertinga su nešiojamu įrenginiu ar be jo.' },
+          {
+            quote: { en: 'Starting from zero can be paralyzing unless you follow a few simple principles: speak to real users as early as possible, understand how they already manage the problem, and look for gaps that reveal product opportunities.', lt: 'Pradėti nuo nulio gali būti paralyžiuojanti patirtis, nebent laikaisi kelių paprastų principų: kuo anksčiau kalbėk su tikrais vartotojais, suprask, kaip jie problemą sprendžia jau dabar, ir ieškok spragų, kurios atskleidžia produkto galimybes.' }
+          },
+          { en: 'Those conversations showed us what the app needed to support day to day and gave the team a concrete basis for decisions.', lt: 'Šie pokalbiai parodė, ką programėlė turi palaikyti kasdien, ir davė komandai tvirtą pagrindą sprendimams.' },
+          { en: 'In zero-to-one work, research is not just a way to validate a solution. Sometimes it is how you discover what is worth building in the first place.', lt: 'Kuriant nuo nulio tyrimai nėra vien būdas patvirtinti sprendimą. Kartais būtent per juos ir atrandi, ką apskritai verta kurti.' }
+        ]
+      }
+    ]
+  }
+};
+
 window.STACK = {
   title: { en: 'Tech stack', lt: 'Įrankiai' },
   lead: { en: 'The tools I reach for, from the first idea to the final handoff.', lt: 'Įrankiai, kuriuos naudoju nuo pirmos idėjos iki galutinio perdavimo.' },

@@ -116,6 +116,39 @@
     </footer>`;
   }
 
+  /* ================= case study =================
+     A project with an entry in window.CASES (data.js) shows its case study in the right column instead of
+     the image stack: a strip of app screens that drifts sideways while the page scrolls (caseStrip),
+     the case title and summary, the project details, then numbered sections. Stats count up (countUp). */
+  const num = (v, s) => {
+    let t = v.toFixed(Number.isInteger(s.value) ? 0 : 1);
+    if (s.group) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'lt' ? '\u00a0' : ',');
+    if (lang === 'lt') t = t.replace('.', ',');
+    return (s.pre || '') + t + (s.suffix || '');
+  };
+  function caseStudy(p, C) {
+    const fig = (b, h) => `<figure class="cs-img${b.narrow ? ' is-narrow' : ''}" data-fade><img src="${b.img}" width="${b.w}" height="${b.h}" alt="${T(p.title)}, ${T(h)}" loading="lazy" decoding="async"></figure>`;
+    const text = items => `<div class="cs-text" data-reveal>${items.map(x => x.quote ? `<blockquote class="cs-quote" data-split>${T(x.quote)}</blockquote>` : `<p data-split>${T(x)}</p>`).join('')}</div>`;
+    const list = items => `<ul class="cs-list" data-reveal>${items.map(x => Array.isArray(x)
+      ? `<li><p class="cs-li-h" data-split>${T(x[0])}</p><p data-split>${T(x[1])}</p></li>`
+      : `<li class="is-dot"><p data-split>${T(x)}</p></li>`).join('')}</ul>`;
+    const stats = items => `<div class="cs-stats">${items.map(s => `<div class="cs-stat" data-reveal><span class="rule"></span><p class="cs-num" data-v="${s.value}"${s.group ? ' data-g' : ''} data-p="${esc(s.pre || '')}" data-x="${esc(s.suffix || '')}">${mask(esc(num(s.value, s)))}</p><p class="cs-stat-t" data-split>${T(s.text)}</p></div>`).join('')}</div>`;
+    const block = (b, h) => b.p ? text(b.p) : b.list ? list(b.list) : b.stats ? stats(b.stats)
+      : b.img ? fig(b, h) : b.pair ? `<div class="cs-pair">${b.pair.map(x => fig(x, h)).join('')}</div>` : '';
+    const secs = [];
+    C.story.forEach(b => b.h2 ? secs.push({ h: b, blocks: [] }) : secs[secs.length - 1].blocks.push(b));
+    const shot = k => `${T(p.title)}, ${esc(ui.imageOf.replace('{i}', k + 1).replace('{n}', C.hero.length))}`;
+    return `<div class="cs">
+      <div class="cs-strip" data-fade><div class="cs-strip-in">${C.hero.map((src, k) => `<figure class="cs-phone"><img src="${src}" alt="${shot(k)}" decoding="async"></figure>`).join('')}</div></div>
+      <div class="cs-intro" data-reveal><p class="cs-lead" data-split>${T(C.title)}</p><p class="cs-sum indent" data-split>${T(C.summary)}</p></div>
+      <dl class="cs-det">${C.details.map(([h, v]) => `<div data-reveal><span class="rule"></span><dt data-split>${T(h)}</dt>${v.map(x => `<dd data-split>${T(x)}</dd>`).join('')}</div>`).join('')}</dl>
+      ${secs.map((s, k) => `<section class="cs-sec">
+        <div class="cs-head" data-reveal><span class="rule"></span><p class="cs-n">${mask(pad(k + 1))}</p><div><h2 class="cs-t" data-split>${T(s.h.h2)}</h2>${s.h.sub ? `<p class="cs-sub" data-split>${T(s.h.sub)}</p>` : ''}</div></div>
+        ${s.blocks.map(b => block(b, s.h.h2)).join('')}
+      </section>`).join('')}
+    </div>`;
+  }
+
   const pages = {
     home() {
       const sel = SEL.map(id => P.find(p => p.id === id)).filter(Boolean);
@@ -192,9 +225,11 @@
     },
 
     project(p) {
-      const i = P.indexOf(p), next = P[(i + 1) % P.length];
+      const i = P.indexOf(p), next = P[(i + 1) % P.length], C = window.CASES && CASES[p.id];
       const nextLink = cta(`?project=${next.id}`, ui.next);
       const alt = k => `${T(p.title)}, ${esc(ui.imageOf.replace('{i}', k + 1).replace('{n}', p.images.length))}`;
+      const ext = (href, label) => `<a class="cta" href="${href}" target="_blank" rel="noopener">${mask(`<span class="u">${esc(label)}</span>${icon('out')}`)}</a>`;
+      const links = [p.link && ext(p.link, ui.visit), p.stores && p.stores.ios && ext(p.stores.ios, 'App Store'), p.stores && p.stores.android && ext(p.stores.android, 'Google Play')].filter(Boolean);
       return `<div class="pg pg-project">
         <article class="proj">
           <div class="proj-info" data-reveal="hero" data-delay=".15">
@@ -205,13 +240,13 @@
                 <div>
                   <div class="proj-roles"><p class="proj-type" data-split>${T(p.type)}</p>${p.roles.map(r => `<p data-split>${T(r)}</p>`).join('')}</div>
                   <p class="proj-text indent" data-split>${T(p.text)}</p>
-                  ${p.link ? `<p class="proj-link"><a class="cta" href="${p.link}" target="_blank" rel="noopener">${mask(`<span class="u">${esc(ui.visit)}</span>${icon('out')}`)}</a></p>` : ''}
+                  ${links.length ? `<p class="proj-link">${links.join('')}</p>` : ''}
                 </div>
               </div>
             </div>
             <div class="proj-next-wrap">${nextLink}</div>
           </div>
-          <div class="proj-imgs">${p.images.map((src, k) => `<figure class="proj-img" data-fade><img src="${src}" alt="${alt(k)}"${k > 1 ? ' loading="lazy"' : ''} decoding="async"></figure>`).join('')}</div>
+          ${C ? caseStudy(p, C) : `<div class="proj-imgs">${p.images.map((src, k) => `<figure class="proj-img" data-fade><img src="${src}" alt="${alt(k)}"${k > 1 ? ' loading="lazy"' : ''} decoding="async"></figure>`).join('')}</div>`}
         </article>
         <div class="proj-end only-m" data-reveal>${nextLink}</div>
         ${footer()}
@@ -410,6 +445,50 @@
     onCleanup(() => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf); });
   }
 
+  /* Case study: the screen strip slides left by its overflow while it crosses the viewport
+     (from the moment it enters, or from the top of the page if it is already in view, until it leaves). */
+  function caseStrip() {
+    const strip = $('.cs-strip', view);
+    if (!strip || reduce) return;
+    const row = strip.firstElementChild;
+    let raf = 0;
+    const upd = () => {
+      raf = 0;
+      const top = strip.getBoundingClientRect().top + scrollY, h = strip.offsetHeight;
+      const start = Math.max(0, top - innerHeight), end = top + h;
+      const p = Math.min(Math.max((scrollY - start) / (end - start), 0), 1);
+      row.style.setProperty('--x', `${(-p * Math.max(row.offsetWidth - strip.clientWidth, 0)).toFixed(1)}px`);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    upd();
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    onCleanup(() => { removeEventListener('scroll', on); removeEventListener('resize', on); cancelAnimationFrame(raf); });
+  }
+
+  /* Case study stats count up from zero the first time they are seen */
+  function countUp() {
+    const els = $$('.cs-num', view);
+    if (!els.length || reduce) return;
+    let alive = true;
+    const run = el => {
+      const out = $('.line-in', el) || el;
+      const s = { value: +el.dataset.v, group: el.hasAttribute('data-g'), pre: el.dataset.p, suffix: el.dataset.x };
+      const t0 = performance.now();
+      const step = now => {
+        if (!alive) return;
+        const k = Math.min((now - t0) / 1600, 1);
+        out.textContent = num(s.value * (1 - Math.pow(1 - k, 3)), s);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    els.forEach(el => { ($('.line-in', el) || el).textContent = num(0, { value: +el.dataset.v, pre: el.dataset.p, suffix: el.dataset.x }); });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { rootMargin: '0px 0px -7% 0px' });
+    els.forEach(el => io.observe(el));
+    onCleanup(() => { alive = false; io.disconnect(); });
+  }
+
   /* ================= render + enter ================= */
   function render(r) {
     view.innerHTML = r.page === 'project' ? pages.project(r.p) : pages[r.page]();
@@ -432,6 +511,8 @@
     observe();
     archiveHover();
     aboutPhoto();
+    caseStrip();
+    countUp();
   }
 
   function teardown() {
