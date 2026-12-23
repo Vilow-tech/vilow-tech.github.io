@@ -59,12 +59,7 @@ Pirmą kartą atėjus svetainė yra tamsi. Mygtukas viršuje dešinėje, prieš 
 
 ## Oftet programėlės viršelis
 
-`img/oftet-app/cover-scene.jpg` sukurtas iš tavo telefono iškarpos `img/oftet-app/cover.webp`: telefonas guli pasviręs ant mėlynos plokštumos. Scenos šaltinis yra `_src/oftet-cover.html` (aplankų su `_` GitHub Pages neskelbia). Norėdamas perdaryti, pakeisk sceną, paleisk svetainę lokaliai ir:
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,800 --force-device-scale-factor=1.75 --screenshot=cover.png "http://localhost:8000/_src/oftet-cover.html"
-sips -s format jpeg -s formatOptions 84 cover.png --out img/oftet-app/cover-scene.jpg
-```
+`img/oftet-app/cover-photo.webp` yra vertikali nuotrauka (1333 × 2000), o projektų kortelės horizontalios, todėl matoma tik jos dalis. Kurią dalį rodyti, nustato `data.js` → `cover.pos` (pvz. `'50% 27%'`: mažesnis antras skaičius rodo aukštesnę nuotraukos dalį, didesnis – žemesnę). Pradinio puslapio besivartančiai kortelei iš tos pačios nuotraukos iškirptas `img/hero/oftet-app.jpg` (700 × 512).
 
 ## Versija
 

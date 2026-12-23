@@ -70,7 +70,7 @@
     const fit = c.fit === 'phone' ? 'is-contain is-phone' : c.fit === 'contain' ? 'is-contain' : '';
     return `<a class="card" href="?project=${p.id}" data-link data-fade>
       <div class="card-media ${fit}"${c.bg ? ` style="--c:${c.bg}"` : ''}>
-        <img src="${c.src}" alt="${T(p.title)}, ${T(p.type)}" loading="lazy" decoding="async">
+        <img src="${c.src}" alt="${T(p.title)}, ${T(p.type)}"${c.pos ? ` style="object-position:${c.pos}"` : ''} loading="lazy" decoding="async">
       </div>
       <p class="card-cap"><span class="card-n">${pad(P.indexOf(p) + 1)}</span><span class="card-t">${T(p.title)}</span>${icon('arrow', 'ic card-arrow')}</p>
     </a>`;

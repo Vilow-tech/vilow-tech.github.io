@@ -68,7 +68,7 @@ window.PROJECTS = [
       en: 'A video-first job marketplace. Candidates record a short Video CV instead of writing one, and employers swipe through people instead of reading PDFs. I designed it end to end in under four months: ten in-person interviews, every flow, a 120-component design system and the release to the App Store.',
       lt: 'Vaizdo įrašais paremta darbo platforma. Kandidatai įrašo trumpą vaizdo CV užuot jį rašę, o darbdaviai perbraukia žmones užuot skaitę PDF. Ją sukūriau nuo pradžios iki galo per mažiau nei keturis mėnesius: dešimt gyvų interviu, visi srautai, 120 komponentų dizaino sistema ir išleidimas į App Store.'
     },
-    cover: { src: 'img/oftet-app/cover-scene.jpg', fit: 'cover' },   /* rendered from cover.webp, see README */
+    cover: { src: 'img/oftet-app/cover-photo.webp', fit: 'cover', pos: '50% 27%' },   /* a tall photo: pos picks the part the card shows (the phone and both hands) */
     stores: { ios: 'https://apps.apple.com/lt/app/oftet-video-job-platform/id6736522099', android: 'https://play.google.com/store/apps/details?id=com.oftet.app' }   // the page itself is the case study in CASES below
   },
   {
