@@ -10,10 +10,10 @@ window.SITE = {
   // "Loudspeaker" by Kelly Loh, https://lottiefiles.com/animations/loudspeaker-HxOsOdywTt (Lottie Simple License)
   workArt: { file: 'img/title/loudspeaker.json', view: '34 7 416 348', still: 'img/title/loudspeaker-still.svg' },
   archiveImages: ['img/title/a1.jpg', 'img/title/a2.jpg', 'img/title/a3.jpg', 'img/title/a4.jpg'],
-  role: { en: 'Product designer', lt: 'Produkto dizaineris' },
+  role: { en: 'Digital product designer', lt: 'Skaitmeninių produktų dizaineris' },
   heroLine: {
-    en: 'Product designer turning complex rules into simple screens',
-    lt: 'Produkto dizaineris, kuris sudėtingas taisykles paverčia paprastais ekranais'
+    en: 'Digital product designer turning complex rules into simple screens',
+    lt: 'Skaitmeninių produktų dizaineris, kuris sudėtingas taisykles paverčia paprastais ekranais'
   },
   heroTag: { en: '[ Based in Lithuania ]', lt: '[ Įsikūręs Lietuvoje ]' },
   email: 'vilius.r5@gmail.com',
@@ -730,8 +730,8 @@ window.ARCHIVE = [
 window.UI = {
   en: {
     langName: 'English',
-    docTitle: 'Product Designer',
-    metaDesc: 'Product designer turning complex rules into simple screens. Apps, portals and websites, based in Lithuania.',
+    docTitle: 'Digital Product Designer',
+    metaDesc: 'Digital product designer turning complex rules into simple screens. Apps, portals and websites, based in Lithuania.',
     skip: 'Skip to content',
     home: 'Home', work: 'Work', archive: 'Archive', about: 'About', cvAria: 'Download CV (PDF)',
     menu: 'Menu', close: 'Close', menuLabel: '[ Menu ]', getInTouch: 'Get in touch', language: 'Language', darkMode: 'Dark mode',
@@ -750,8 +750,8 @@ window.UI = {
   },
   lt: {
     langName: 'Lietuviškai',
-    docTitle: 'Produkto dizaineris',
-    metaDesc: 'Produkto dizaineris, kuris sudėtingas taisykles paverčia paprastais ekranais. Programėlės, portalai ir svetainės, Lietuva.',
+    docTitle: 'Skaitmeninių produktų dizaineris',
+    metaDesc: 'Skaitmeninių produktų dizaineris, kuris sudėtingas taisykles paverčia paprastais ekranais. Programėlės, portalai ir svetainės, Lietuva.',
     skip: 'Pereiti prie turinio',
     home: 'Pradžia', work: 'Darbai', archive: 'Archyvas', about: 'Apie', cvAria: 'Atsisiųsti CV (PDF)',
     menu: 'Meniu', close: 'Uždaryti', menuLabel: '[ Meniu ]', getInTouch: 'Susisiekti', language: 'Kalba', darkMode: 'Tamsi tema',
