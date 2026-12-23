@@ -1,6 +1,6 @@
 # Portfolio — editorial
 
-Statinis HTML, CSS ir JavaScript. Jokio build žingsnio ar priklausomybių.
+Statinis HTML, CSS ir JavaScript. Jokio build žingsnio; vienintelė biblioteka yra „Lottie“ grotuvas aplanke `vendor`.
 
 ## Paleisti lokaliai
 
@@ -46,7 +46,7 @@ Pirmą kartą atėjus svetainė yra tamsi. Mygtukas viršuje dešinėje, prieš 
 
 - Krovimo ekranas su procentų skaitikliu, kuris seka tikrą paveikslų įkėlimą, tada užuolaida pakyla aukštyn.
 - Hero: raidės kyla po vieną, vardo pusės išsiskiria, tarp jų 3D pasisukimu atsiranda paveikslo kortelė, kuri kas 1,8 s apsiverčia kaip korta ir parodo kitą paveikslą (taip pat „Archyvas“ antraštėje).
-- „Darbai“ antraštėje vietoj kortelės juda žmogelis su garsiakalbiu (`img/title/work-loudspeaker.webp`, padidintas iš 150 × 113 GIF). Keičiamas `data.js` → `workArt`: `img` yra animacija, `still` – nejudantis kadras tiems, kas išjungę animacijas.
+- „Darbai“ antraštėje vietoj kortelės juda žmogelis su garsiakalbiu. Tai vektorinė „Lottie“ animacija (`img/title/loudspeaker.json`), todėl ryški bet kokiu dydžiu; ją rodo grotuvas `vendor/lottie_light.min.js` (lottie-web 5.12.2, MIT), įkeliamas tik atidarius „Darbus“. Kol jis įsikelia arba jei animacijos išjungtos, matomas pirmas kadras `img/title/loudspeaker-still.svg`. Keičiama `data.js` → `workArt`. Animacijos autorius – Kelly Loh, [Loudspeaker, LottieFiles](https://lottiefiles.com/animations/loudspeaker-HxOsOdywTt), „Lottie Simple License“.
 - Tekstas atsiranda eilutėmis iš kaukės (eilutės skaičiuojamos automatiškai ir persiskaičiuoja keičiant lango plotį).
 - Skirtukų linijos išsitiesia iš kairės, projektų kortelės išryškėja, paveikslas švelniai priartėja.
 - Nuorodų pabraukimas „nubraukiamas“ iš kairės ir išeina į dešinę.

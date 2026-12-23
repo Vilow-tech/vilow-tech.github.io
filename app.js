@@ -55,11 +55,11 @@
   const labelFor = r => r.page === 'project' ? tr(r.p.title) : ui[r.page];
 
   /* ================= templates ================= */
-  /* media: a list of pictures (a card that flips through them, see playTitle) or { img, still } (one moving picture, no frame) */
+  /* media: a list of pictures (a card that flips through them, see playTitle) or { file, view, still } (one moving character without a frame, see playArt) */
   function title(left, right, media, label, cls = '') {
     let i = 0;
     const art = !Array.isArray(media);
-    const inner = art ? `<img class="tt-art" src="${reduce ? media.still : media.img}" alt="" width="366" height="306" decoding="async">`
+    const inner = art ? `<span class="tt-art"><img src="${media.still}" alt="" decoding="async"></span>`
       : `<span class="tt-card">${[0, 1].map(f => `<span class="tt-face">${media.map((s, k) => `<img src="${s}" alt="" decoding="async"${k === f % media.length ? ' class="is-on"' : ''}>`).join('')}</span>`).join('')}</span>`;
     const chars = s => [...s].map(ch => `<span class="tt-ch" style="--d:${(0.2 + i++ * 0.05).toFixed(2)}s">${esc(ch)}</span>`).join('');
     return `<h1 class="tt ${cls}${art ? ' has-art' : ''}" aria-label="${esc(label)}">
@@ -369,8 +369,9 @@
      (so the loader waits for them and nothing has to load mid-flip); .is-on picks the one shown. */
   function playTitle(tt) {
     tt.classList.add('is-play');
-    const card = $('.tt-card', tt), faces = $$('.tt-face', tt);
-    if (!card) return;   // the Work title has a moving picture instead of the card
+    const card = $('.tt-card', tt), faces = $$('.tt-face', tt), art = $('.tt-art', tt);
+    if (art) playArt(art);   // the Work title has a moving character instead of the card
+    if (!card) return;
     const n = $$('img', faces[0]).length;
     if (n < 2 || reduce) return;
     const show = (face, k) => $$('img', face).forEach((im, j) => im.classList.toggle('is-on', j === k));
@@ -384,6 +385,40 @@
       }, 1800);
     }, 2200);
     onCleanup(() => { clearTimeout(start); clearInterval(timer); clearTimeout(after); });
+  }
+
+  /* The character in the Work title is a vector (Lottie) animation drawn as SVG, so it is sharp at any size.
+     The player and the file load once, the first time that page opens. Until they are here the still, which is
+     the animation's first frame, stands in; it also stays if they fail to load or animations are turned off. */
+  let artReady = null;
+  function loadArt() {
+    return artReady || (artReady = Promise.all([
+      fetch(S.workArt.file).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))),
+      new Promise((ok, fail) => {
+        const s = document.createElement('script');
+        s.src = 'vendor/lottie_light.min.js';
+        s.onload = ok; s.onerror = fail;
+        document.head.append(s);
+      })
+    ]).then(([json]) => json));
+  }
+  function playArt(box) {
+    if (reduce) return;
+    let anim, io, gone = false;
+    onCleanup(() => { gone = true; if (io) io.disconnect(); if (anim) anim.destroy(); });
+    loadArt().then(json => {
+      if (gone) return;
+      anim = window.lottie.loadAnimation({
+        container: box, renderer: 'svg', loop: true, autoplay: false,
+        animationData: JSON.parse(json),                    // a fresh copy each time: the player changes it
+        rendererSettings: { viewBoxSize: S.workArt.view }
+      });
+      anim.addEventListener('DOMLoaded', () => {
+        $('img', box).remove();
+        io = new IntersectionObserver(([e]) => e.isIntersecting ? anim.play() : anim.pause());   // rests while scrolled away
+        io.observe(box);
+      });
+    }).catch(() => { artReady = null; });
   }
 
   /* ================= page features ================= */

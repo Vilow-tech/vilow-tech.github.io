@@ -6,7 +6,9 @@ window.SITE = {
   name: 'Vilius Rudelevičius',
   hero: ['Vil', 'ius'],                       // the hero word, split around the image
   heroImages: ['img/hero/oftet-app.jpg', 'img/hero/1.jpg', 'img/hero/pilietiskumas.jpg', 'img/hero/palanga.jpg'],
-  workArt: { img: 'img/title/work-loudspeaker.webp', still: 'img/title/work-loudspeaker-still.webp' },   // moving character in the Work title; still: for visitors with animations turned off
+  // moving character in the Work title: a Lottie (vector) file. view: the part of its 512x387 canvas to show; still: its first frame
+  // "Loudspeaker" by Kelly Loh, https://lottiefiles.com/animations/loudspeaker-HxOsOdywTt (Lottie Simple License)
+  workArt: { file: 'img/title/loudspeaker.json', view: '34 7 416 348', still: 'img/title/loudspeaker-still.svg' },
   archiveImages: ['img/title/a1.jpg', 'img/title/a2.jpg', 'img/title/a3.jpg', 'img/title/a4.jpg'],
   role: { en: 'Product designer', lt: 'Produkto dizaineris' },
   heroLine: {
