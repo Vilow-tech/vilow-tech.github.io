@@ -5,7 +5,7 @@
 window.SITE = {
   name: 'Vilius Rudelevičius',
   hero: ['Vil', 'ius'],                       // the hero word, split around the image
-  heroImages: ['img/hero/oftet-app.jpg', 'img/hero/1.jpg', 'img/hero/2.jpg', 'img/hero/3.jpg', 'img/hero/4.jpg'],
+  heroImages: ['img/hero/oftet-app.jpg', 'img/hero/1.jpg', 'img/hero/pilietiskumas.jpg', 'img/hero/3.jpg', 'img/hero/4.jpg'],
   workImages: ['img/title/w1.jpg', 'img/title/w2.jpg', 'img/title/w3.jpg', 'img/title/w4.jpg'],
   archiveImages: ['img/title/a1.jpg', 'img/title/a2.jpg', 'img/title/a3.jpg', 'img/title/a4.jpg'],
   role: { en: 'Product designer', lt: 'Produkto dizaineris' },
@@ -109,22 +109,22 @@ window.PROJECTS = [
     images: ['img/palanga/palanga.jpg', 'img/palanga/declarations.jpg', 'img/palanga/new-decl-physical.jpg', 'img/palanga/cart.jpg', 'img/palanga/inbox.jpg', 'img/palanga/faq.jpg', 'img/palanga/components.jpg']
   },
   {
-    id: 'payra',
-    title: 'Payra',
-    year: '2025',
-    type: { en: 'Marketing website', lt: 'Rinkodaros svetainė' },
+    id: 'pilietiskumas',
+    title: 'Pilietiškumo pagrindai',
+    year: '2023',
+    type: { en: 'Learning platform', lt: 'Mokymosi platforma' },
     roles: [
-      { en: 'Web design', lt: 'Svetainių dizainas' },
-      { en: 'Art direction', lt: 'Vizualinė kryptis' },
-      { en: 'Responsive', lt: 'Prisitaikantis dizainas' }
+      { en: 'Product design', lt: 'Produkto dizainas' },
+      { en: 'User flows', lt: 'Vartotojo srautai' },
+      { en: 'UI design', lt: 'Sąsajos dizainas' }
     ],
     text: {
-      en: 'A website that explains a payroll product in plain words: one promise above the fold, real product UI in every section instead of illustrations, and a three-step story from adding your team to running payroll in one click.',
-      lt: 'Svetainė, kuri paprastais žodžiais paaiškina darbo užmokesčio produktą: vienas pažadas pirmame ekrane, tikra produkto sąsaja kiekvienoje sekcijoje vietoj iliustracijų ir trijų žingsnių istorija nuo komandos pridėjimo iki atlyginimų išmokėjimo vienu paspaudimu.'
+      en: 'A civic education platform for 9th and 10th grade students. The homepage splits into two clear paths, one for each grade, so students start from their own year. I designed it at UAB Lexita, from user flows and wireframes to the final UI, to keep the content engaging and easy to navigate for teenagers.',
+      lt: 'Pilietinio ugdymo platforma 9–10 klasių mokiniams. Pradžios puslapis skyla į du aiškius kelius, po vieną kiekvienai klasei, todėl mokinys iškart pradeda nuo savosios. Ją sukūriau dirbdamas UAB Lexita, nuo vartotojo srautų ir ekranų eskizų iki galutinės sąsajos, kad turinys paaugliams būtų įtraukiantis ir jame būtų lengva susigaudyti.'
     },
     link: '',
-    cover: { src: 'img/payra/cover.jpg', fit: 'cover' },
-    images: ['img/payra/s1.jpg', 'img/payra/s2.jpg', 'img/payra/s3.jpg', 'img/payra/s4.jpg', 'img/payra/s5.jpg']
+    cover: { src: 'img/pilietiskumas/cover.webp', fit: 'cover' },
+    images: ['img/pilietiskumas/cover.webp', 'img/archive/pilietiskumas.jpg']
   },
   {
     id: 'finomark',
@@ -165,7 +165,7 @@ window.PROJECTS = [
 ];
 
 /* Projects shown on the home page, in this order */
-window.SELECTED = ['oftet-app', 'oftet-web', 'palanga', 'payra'];
+window.SELECTED = ['oftet-app', 'oftet-web', 'palanga', 'pilietiskumas'];
 
 /* Archive list. project: an id from PROJECTS makes the row a link. */
 /* Tech stack on the home page, above Selected work (taken from the portfolio-motion site).
@@ -753,12 +753,11 @@ window.ARCHIVE = [
   { title: 'Oftet Web', type: { en: 'Responsive web app', lt: 'Internetinė programa' }, year: '2025', img: 'img/oftet-web/home-candidate.jpg', project: 'oftet-web' },
   { title: { en: 'Oftet Design System', lt: 'Oftet dizaino sistema' }, type: { en: 'Design system', lt: 'Dizaino sistema' }, year: '2025', img: 'img/oftet-app/design-system-1.jpg', project: 'oftet-app' },
   { title: { en: 'Reward Offer', lt: 'Atlygio pasiūlymas' }, type: { en: 'Mobile UX concept', lt: 'Mobilios UX koncepcija' }, year: '2025', img: 'img/archive/reward.jpg' },
-  { title: 'Payra', type: { en: 'Marketing website', lt: 'Rinkodaros svetainė' }, year: '2025', img: 'img/payra/cover.jpg', project: 'payra' },
   { title: 'FinoMark', type: { en: 'Homepage redesign', lt: 'Pradžios puslapio redizainas' }, year: '2025', img: 'img/finomark/s1.jpg', project: 'finomark' },
   { title: 'Tennico', type: { en: 'Tennis academy website', lt: 'Teniso akademijos svetainė' }, year: '2025', img: 'img/tennico/tennico.jpg', project: 'tennico' },
   { title: { en: 'Podology Clinic', lt: 'Podologijos kabinetas' }, type: { en: 'Clinic website', lt: 'Klinikos svetainė' }, year: '2025', img: 'img/archive/asis.jpg' },
   { title: { en: 'Palanga Resort Fee Portal', lt: 'Palangos rinkliavos portalas' }, type: { en: 'GovTech portal', lt: 'GovTech portalas' }, year: '2024', img: 'img/palanga/declarations.jpg', project: 'palanga' },
-  { title: 'Pilietiškumo pagrindai', type: { en: 'Learning platform', lt: 'Mokymosi platforma' }, year: '2023', img: 'img/archive/pilietiskumas.jpg' }
+  { title: 'Pilietiškumo pagrindai', type: { en: 'Learning platform', lt: 'Mokymosi platforma' }, year: '2023', img: 'img/archive/pilietiskumas.jpg', project: 'pilietiskumas' }
 ];
 
 /* Interface words. {i} and {n} are filled in by the code. */

@@ -30,7 +30,7 @@ Puslapiai: `./` (pradžia), `?work`, `?archive`, `?about`, `?project=<id>`. Veik
 
 Svetainė yra angliškai ir lietuviškai. Kalba keičiama EN / LT jungikliu viršuje dešinėje (telefone – meniu apačioje). Pasirinkimas išsaugomas naršyklėje, o pirmą kartą atėjus rodoma anglų kalba.
 
-- Kiekvienas verčiamas tekstas `data.js` faile parašytas taip: `{ en: '…', lt: '…' }`. Paprastas tekstas (pvz. `'Payra'`) abiem kalbomis vienodas.
+- Kiekvienas verčiamas tekstas `data.js` faile parašytas taip: `{ en: '…', lt: '…' }`. Paprastas tekstas (pvz. `'Tennico'`) abiem kalbomis vienodas.
 - Nuoroda su `?lang=lt` (pvz. `https://…/?about&lang=lt`) iškart atidaro lietuvišką versiją. Patogu siunčiant lietuviškiems klientams.
 - Didelės antraštės pačios sumažėja, jei ilgesnis žodis netelpa į ekraną.
 
@@ -67,7 +67,7 @@ Pirmą kartą atėjus svetainė yra tamsi. Mygtukas viršuje dešinėje, prieš 
 
 ## Patikrink prieš publikuojant
 
-- `Pilietiškumo pagrindai` metai archyve (įrašyta 2023, nežinojau tikslių).
-- Payra, FinoMark ir Tennico aprašymai parašyti pagal pačias svetaines; patikslink, ar tai klientų darbai, ar koncepcijos.
+- `Pilietiškumo pagrindai` metai projekte ir archyve (įrašyta 2023, nežinojau tikslių).
+- FinoMark ir Tennico aprašymai parašyti pagal pačias svetaines; patikslink, ar tai klientų darbai, ar koncepcijos.
 - Portretas (`img/portrait-vilius.webp`) yra 1000×1241 px iškarpa permatomu fonu (WebP su alfa kanalu). About puslapyje rodoma visa figūra; slenkant ji mažėja ir yra nukerpama tik apačioje. Keičiant nuotrauką, reikia vėl PNG/WebP su permatomu fonu; jei kitų proporcijų, pakeisti `.ab-photo` `aspect-ratio` faile `style.css`.
-- Lietuviški tekstai: perskaityk savo balsu, ypač Payra, FinoMark ir Tennico aprašymus, kurių senajame portfolio nebuvo.
+- Lietuviški tekstai: perskaityk savo balsu, ypač Pilietiškumo pagrindų, FinoMark ir Tennico aprašymus, kurių senajame portfolio nebuvo.
