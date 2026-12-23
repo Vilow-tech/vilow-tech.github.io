@@ -6,7 +6,7 @@ window.SITE = {
   name: 'Vilius Rudelevičius',
   hero: ['Vil', 'ius'],                       // the hero word, split around the image
   heroImages: ['img/hero/oftet-app.jpg', 'img/hero/1.jpg', 'img/hero/pilietiskumas.jpg', 'img/hero/palanga.jpg'],
-  workImages: ['img/title/w1.jpg', 'img/title/w3.jpg', 'img/title/w4.jpg'],
+  workArt: { img: 'img/title/work-loudspeaker.webp', still: 'img/title/work-loudspeaker-still.webp' },   // moving character in the Work title; still: for visitors with animations turned off
   archiveImages: ['img/title/a1.jpg', 'img/title/a2.jpg', 'img/title/a3.jpg', 'img/title/a4.jpg'],
   role: { en: 'Product designer', lt: 'Produkto dizaineris' },
   heroLine: {

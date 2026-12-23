@@ -55,12 +55,16 @@
   const labelFor = r => r.page === 'project' ? tr(r.p.title) : ui[r.page];
 
   /* ================= templates ================= */
-  function title(left, right, imgs, label, cls = '') {
+  /* media: a list of pictures (a card that flips through them, see playTitle) or { img, still } (one moving picture, no frame) */
+  function title(left, right, media, label, cls = '') {
     let i = 0;
+    const art = !Array.isArray(media);
+    const inner = art ? `<img class="tt-art" src="${reduce ? media.still : media.img}" alt="" width="366" height="306" decoding="async">`
+      : `<span class="tt-card">${[0, 1].map(f => `<span class="tt-face">${media.map((s, k) => `<img src="${s}" alt="" decoding="async"${k === f % media.length ? ' class="is-on"' : ''}>`).join('')}</span>`).join('')}</span>`;
     const chars = s => [...s].map(ch => `<span class="tt-ch" style="--d:${(0.2 + i++ * 0.05).toFixed(2)}s">${esc(ch)}</span>`).join('');
-    return `<h1 class="tt ${cls}" aria-label="${esc(label)}">
+    return `<h1 class="tt ${cls}${art ? ' has-art' : ''}" aria-label="${esc(label)}">
       <span class="tt-half tt-l" aria-hidden="true">${chars(left)}</span>
-      <span class="tt-media" aria-hidden="true"><span class="tt-card">${[0, 1].map(f => `<span class="tt-face">${imgs.map((s, k) => `<img src="${s}" alt="" decoding="async"${k === f % imgs.length ? ' class="is-on"' : ''}>`).join('')}</span>`).join('')}</span></span>
+      <span class="tt-media" aria-hidden="true">${inner}</span>
       <span class="tt-half tt-r" aria-hidden="true">${chars(right)}</span>
     </h1>`;
   }
@@ -178,7 +182,7 @@
 
     work() {
       return `<div class="pg pg-work">
-        <section class="page-head" data-reveal="hero">${title(ui.workTitle[0], ui.workTitle[1], S.workImages, ui.work, 'tt-page')}</section>
+        <section class="page-head" data-reveal="hero">${title(ui.workTitle[0], ui.workTitle[1], S.workArt, ui.work, 'tt-page')}</section>
         ${introRow(ui.workLabel, ui.workIntro, `<p class="lbl" data-split>${years(P)}</p>`)}
         <div class="grid grid-all">${P.map(card).join('')}</div>
         ${footer()}
@@ -366,6 +370,7 @@
   function playTitle(tt) {
     tt.classList.add('is-play');
     const card = $('.tt-card', tt), faces = $$('.tt-face', tt);
+    if (!card) return;   // the Work title has a moving picture instead of the card
     const n = $$('img', faces[0]).length;
     if (n < 2 || reduce) return;
     const show = (face, k) => $$('img', face).forEach((im, j) => im.classList.toggle('is-on', j === k));
