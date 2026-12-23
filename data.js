@@ -112,7 +112,7 @@ window.PROJECTS = [
   },
   {
     id: 'pilietiskumas',
-    title: 'Pilietiškumo pagrindai',
+    title: { en: 'Citizenship Basics', lt: 'Pilietiškumo pagrindai' },
     year: '2023',
     type: { en: 'Learning platform', lt: 'Mokymosi platforma' },
     roles: [
@@ -889,7 +889,7 @@ window.ARCHIVE = [
   { title: 'Tennico', type: { en: 'Tennis academy website', lt: 'Teniso akademijos svetainė' }, year: '2025', img: 'img/tennico/tennico.jpg' },
   { title: { en: 'Podology Clinic', lt: 'Podologijos kabinetas' }, type: { en: 'Clinic website', lt: 'Klinikos svetainė' }, year: '2025', img: 'img/archive/asis.jpg' },
   { title: { en: 'Palanga Resort Fee Portal', lt: 'Palangos rinkliavos portalas' }, type: { en: 'GovTech portal', lt: 'GovTech portalas' }, year: '2024', img: 'img/palanga/declarations.jpg', project: 'palanga' },
-  { title: 'Pilietiškumo pagrindai', type: { en: 'Learning platform', lt: 'Mokymosi platforma' }, year: '2023', img: 'img/archive/pilietiskumas.jpg', project: 'pilietiskumas' }
+  { title: { en: 'Citizenship Basics', lt: 'Pilietiškumo pagrindai' }, type: { en: 'Learning platform', lt: 'Mokymosi platforma' }, year: '2023', img: 'img/archive/pilietiskumas.jpg', project: 'pilietiskumas' }
 ];
 
 /* Interface words. {i} and {n} are filled in by the code. */
