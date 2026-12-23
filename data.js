@@ -6,7 +6,7 @@ window.SITE = {
   name: 'Vilius Rudelevičius',
   hero: ['Vil', 'ius'],                       // the hero word, split around the image
   heroImages: ['img/hero/oftet-app.jpg', 'img/hero/1.jpg', 'img/hero/pilietiskumas.jpg', 'img/hero/palanga.jpg'],
-  workImages: ['img/title/w1.jpg', 'img/title/w2.jpg', 'img/title/w3.jpg', 'img/title/w4.jpg'],
+  workImages: ['img/title/w1.jpg', 'img/title/w3.jpg', 'img/title/w4.jpg'],
   archiveImages: ['img/title/a1.jpg', 'img/title/a2.jpg', 'img/title/a3.jpg', 'img/title/a4.jpg'],
   role: { en: 'Product designer', lt: 'Produkto dizaineris' },
   heroLine: {
@@ -125,42 +125,6 @@ window.PROJECTS = [
     link: '',
     cover: { src: 'img/pilietiskumas/cover.webp', fit: 'cover' },
     images: ['img/pilietiskumas/cover.webp', 'img/archive/pilietiskumas.jpg']
-  },
-  {
-    id: 'finomark',
-    title: 'FinoMark',
-    year: '2025',
-    type: { en: 'Homepage redesign', lt: 'Pradžios puslapio redizainas' },
-    roles: [
-      { en: 'Web design', lt: 'Svetainių dizainas' },
-      'UX',
-      { en: 'Fintech', lt: 'Finansų technologijos' }
-    ],
-    text: {
-      en: 'A new homepage for a crowdlending platform supervised by the Bank of Lithuania. The page splits into two clear paths, a business loan in 48 hours and investing in Lithuanian companies, backed by live numbers, current projects and a loan calculator.',
-      lt: 'Naujas pradžios puslapis sutelktinio finansavimo platformai, kurią prižiūri Lietuvos bankas. Puslapis skyla į du aiškius kelius, paskolą verslui per 48 valandas ir investavimą į Lietuvos įmones, o juos sustiprina gyvi skaičiai, aktualūs projektai ir paskolos skaičiuoklė.'
-    },
-    link: '',
-    cover: { src: 'img/finomark/s1.jpg', fit: 'cover' },
-    images: ['img/finomark/s1.jpg', 'img/finomark/s2.jpg', 'img/finomark/s3.jpg', 'img/finomark/s4.jpg', 'img/finomark/before.jpg']
-  },
-  {
-    id: 'tennico',
-    title: 'Tennico',
-    year: '2025',
-    type: { en: 'Website', lt: 'Svetainė' },
-    roles: [
-      { en: 'Web design', lt: 'Svetainių dizainas' },
-      { en: 'Art direction', lt: 'Vizualinė kryptis' },
-      'EN / LT'
-    ],
-    text: {
-      en: 'A bold, bilingual website for a tennis academy: big condensed type, real players in every photo and training programmes laid out by level, from foundation to performance.',
-      lt: 'Drąsi dvikalbė teniso akademijos svetainė: didelis siauras šriftas, tikri žaidėjai kiekvienoje nuotraukoje ir treniruočių programos, išdėstytos pagal lygį nuo pradedančiųjų iki pažengusiųjų.'
-    },
-    link: '',
-    cover: { src: 'img/tennico/tennico.jpg', fit: 'cover' },
-    images: ['img/tennico/tennico.jpg', 'img/tennico/tennico_prog.jpg', 'img/tennico/tennico_about.jpg', 'img/tennico/tennico_contact.jpg']
   }
 ];
 
@@ -753,8 +717,8 @@ window.ARCHIVE = [
   { title: 'Oftet Web', type: { en: 'Responsive web app', lt: 'Internetinė programa' }, year: '2025', img: 'img/oftet-web/home-candidate.jpg', project: 'oftet-web' },
   { title: { en: 'Oftet Design System', lt: 'Oftet dizaino sistema' }, type: { en: 'Design system', lt: 'Dizaino sistema' }, year: '2025', img: 'img/oftet-app/design-system-1.jpg', project: 'oftet-app' },
   { title: { en: 'Reward Offer', lt: 'Atlygio pasiūlymas' }, type: { en: 'Mobile UX concept', lt: 'Mobilios UX koncepcija' }, year: '2025', img: 'img/archive/reward.jpg' },
-  { title: 'FinoMark', type: { en: 'Homepage redesign', lt: 'Pradžios puslapio redizainas' }, year: '2025', img: 'img/finomark/s1.jpg', project: 'finomark' },
-  { title: 'Tennico', type: { en: 'Tennis academy website', lt: 'Teniso akademijos svetainė' }, year: '2025', img: 'img/tennico/tennico.jpg', project: 'tennico' },
+  { title: 'FinoMark', type: { en: 'Homepage redesign', lt: 'Pradžios puslapio redizainas' }, year: '2025', img: 'img/finomark/s1.jpg' },
+  { title: 'Tennico', type: { en: 'Tennis academy website', lt: 'Teniso akademijos svetainė' }, year: '2025', img: 'img/tennico/tennico.jpg' },
   { title: { en: 'Podology Clinic', lt: 'Podologijos kabinetas' }, type: { en: 'Clinic website', lt: 'Klinikos svetainė' }, year: '2025', img: 'img/archive/asis.jpg' },
   { title: { en: 'Palanga Resort Fee Portal', lt: 'Palangos rinkliavos portalas' }, type: { en: 'GovTech portal', lt: 'GovTech portalas' }, year: '2024', img: 'img/palanga/declarations.jpg', project: 'palanga' },
   { title: 'Pilietiškumo pagrindai', type: { en: 'Learning platform', lt: 'Mokymosi platforma' }, year: '2023', img: 'img/archive/pilietiskumas.jpg', project: 'pilietiskumas' }
