@@ -105,8 +105,8 @@ window.PROJECTS = [
       lt: 'Kompiuterio portalas, kuriame viešbučiai, svečių namai ir nakvynės teikėjai vienu prisėdimu deklaruoja ir sumoka Palangos vietinę rinkliavą. Forma pati apskaičiuoja apmokestinamas ir lengvatines nakvynes kiekvienam objektui, krepšelis leidžia kelis mėnesius apmokėti vienu mokėjimu, o kiekviena žinutė lieka susieta su savo deklaracija. Sukurta kartu su UAB Lexita Palangos miesto savivaldybei.'
     },
     link: '',
-    cover: { src: 'img/palanga/cover.webp', fit: 'contain', bg: '#dfe6ef' },
-    images: ['img/palanga/palanga.jpg', 'img/palanga/declarations.jpg', 'img/palanga/new-decl-physical.jpg', 'img/palanga/cart.jpg', 'img/palanga/inbox.jpg', 'img/palanga/faq.jpg', 'img/palanga/components.jpg']
+    cover: { src: 'img/palanga/cover-photo.webp', fit: 'cover' },
+    images: ['img/palanga/cover-photo.webp', 'img/palanga/palanga.jpg', 'img/palanga/declarations.jpg', 'img/palanga/new-decl-physical.jpg', 'img/palanga/cart.jpg', 'img/palanga/inbox.jpg', 'img/palanga/faq.jpg', 'img/palanga/components.jpg']
   },
   {
     id: 'pilietiskumas',
