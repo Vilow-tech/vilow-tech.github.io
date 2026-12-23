@@ -17,7 +17,7 @@ Tada atidaryk http://localhost:8000
 | Visi tekstai, el. paštas, LinkedIn, CV, hero žodis ir paveikslai | `data.js` → `SITE` |
 | Projektai (pavadinimas, metai, rolės, aprašymas, nuoroda, viršelis, galerija) | `data.js` → `PROJECTS` |
 | Kurie projektai rodomi pradžios puslapyje | `data.js` → `SELECTED` |
-| Case study projekto puslapyje (dabar Oftet App): telefonų ekranų juosta, įžanga, detalės ir sunumeruoti skyriai su tekstu, sąrašais, citatomis, paveikslėliais ir skaičiais | `data.js` → `CASES[<projekto id>]`; jei projektas turi įrašą čia, dešinėje rodomas case study, o ne `images` galerija. Perkelta iš portfolio-motion (`cases.js` + `cases-lt.js`). App Store ir Google Play nuorodos – `PROJECTS` → `stores` |
+| Case study projekto puslapyje (dabar Oftet App, Oftet Web ir Palanga): telefonų ekranų juosta, įžanga, detalės ir sunumeruoti skyriai su tekstu, sąrašais, citatomis, paveikslėliais ir skaičiais | `data.js` → `CASES[<projekto id>]`; jei projektas turi įrašą čia, dešinėje rodomas case study, o ne `images` galerija. Perkelta iš portfolio-motion (`cases.js` + `cases-lt.js`). App Store ir Google Play nuorodos – `PROJECTS` → `stores` |
 | Įrankiai (Tech stack) pradžios puslapyje, virš atrinktų darbų | `data.js` → `STACK`: grupės, aprašymai ir įrankiai su SVG logotipais (arba `sym` – trumpas tekstas vietoj logotipo) |
 | Archyvo sąrašas | `data.js` → `ARCHIVE` |
 | Meniu, mygtukų, antraščių ir etikečių žodžiai (EN ir LT) | `data.js` → `UI` |

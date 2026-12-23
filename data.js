@@ -106,9 +106,9 @@ window.PROJECTS = [
       en: 'A desktop portal where hotels, guesthouses and hosts declare and pay Palanga’s local resort fee in one sitting. The form works out billable and exempt nights for every property, a cart settles several months in one payment, and every message stays attached to its declaration. Built with UAB Lexita for Palanga City Municipality.',
       lt: 'Kompiuterio portalas, kuriame viešbučiai, svečių namai ir nakvynės teikėjai vienu prisėdimu deklaruoja ir sumoka Palangos vietinę rinkliavą. Forma pati apskaičiuoja apmokestinamas ir lengvatines nakvynes kiekvienam objektui, krepšelis leidžia kelis mėnesius apmokėti vienu mokėjimu, o kiekviena žinutė lieka susieta su savo deklaracija. Sukurta kartu su UAB Lexita Palangos miesto savivaldybei.'
     },
-    link: '',
+    link: 'https://vietinerinkliava.palanga.lt/',
     cover: { src: 'img/palanga/cover-photo.webp', fit: 'cover' },
-    images: ['img/palanga/cover-photo.webp', 'img/palanga/palanga.jpg', 'img/palanga/declarations.jpg', 'img/palanga/new-decl-physical.jpg', 'img/palanga/cart.jpg', 'img/palanga/inbox.jpg', 'img/palanga/faq.jpg', 'img/palanga/components.jpg']
+    // the page itself is the case study in CASES below
   },
   {
     id: 'pilietiskumas',
@@ -672,6 +672,172 @@ window.CASES = {
         w: 1600,
         h: 667,
         cap: { en: 'Company identification: three outcomes after the registry search.', lt: 'Įmonės identifikavimas: trys galimi rezultatai po paieškos registre.' }
+      }
+    ]
+  },
+  palanga: {
+    title: { en: 'Turning a city’s fee rules into one clear form', lt: 'Miesto rinkliavos taisyklės vienoje aiškioje formoje' },
+    summary: { en: 'Hotels, guesthouses and private hosts in Palanga declare their guests’ nights and pay the city’s fee every month. I designed the portal where they do it, from the login screen to the design system.', lt: 'Palangos viešbučiai, svečių namai ir privatūs nakvynės teikėjai kas mėnesį deklaruoja svečių nakvynes ir sumoka miesto rinkliavą. Sukūriau portalą, kuriame jie tai daro, nuo prisijungimo lango iki dizaino sistemos.' },
+    cover: { img: 'img/palanga/cover-photo.webp', w: 2000, h: 1500 },
+    details: [
+      [{ en: 'Role', lt: 'Vaidmuo' }, [{ en: 'UI/UX Designer', lt: 'UI/UX dizaineris' }]],
+      [{ en: 'Company', lt: 'Įmonė' }, ['UAB Lexita']],
+      [{ en: 'Client', lt: 'Užsakovas' }, [{ en: 'Palanga City Municipality', lt: 'Palangos miesto savivaldybė' }]],
+      [
+        { en: 'Timeline', lt: 'Laikas' },
+        [{ en: 'Designed in 2024', lt: 'Dizainas 2024 m.' }, { en: 'Live since March 2025', lt: 'Veikia nuo 2025 m. kovo' }]
+      ]
+    ],
+    story: [
+      { h2: { en: 'The brief', lt: 'Užduotis' } },
+      {
+        p: [
+          { en: 'Holidaymakers in Palanga pay a local fee for every night they stay. The people who host them collect it, declare the nights and pay the city each month.', lt: 'Palangos poilsiautojai už kiekvieną nakvynę moka vietinę rinkliavą. Ją surenka nakvynės teikėjai: kas mėnesį deklaruoja nakvynes ir sumoka miestui.' },
+          { en: 'Each rule is simple, but on a form they add up. Some nights are exempt, every property is counted separately, and a company fills in different details than a person.', lt: 'Kiekviena taisyklė paprasta, bet formoje jos susideda. Dalis nakvynių lengvatinės, kiekvienas objektas skaičiuojamas atskirai, o įmonė pildo kitus duomenis nei fizinis asmuo.' }
+        ]
+      },
+      {
+        stats: [
+          { value: 2, suffix: ' €', text: { en: 'per person, per night', lt: 'už vieną asmens nakvynę' } },
+          {
+            value: 15,
+            text: { en: 'day of the next month: the deadline to declare and pay', lt: 'kito mėnesio diena, iki kurios reikia deklaruoti ir sumokėti' }
+          },
+          {
+            value: 5,
+            text: { en: 'kinds of exempt nights, each counted in its own field', lt: 'lengvatinių nakvynių rūšys, kiekviena skaičiuojama savo laukelyje' }
+          }
+        ]
+      },
+      { h2: { en: 'The approach', lt: 'Sprendimas' } },
+      {
+        p: [
+          { en: 'So I put the whole declaration into one form with four numbered steps: the period, the owner, the property with its nights, and the total.', lt: 'Todėl visą deklaraciją sudėjau į vieną formą su keturiais sunumeruotais žingsniais: laikotarpis, savininkas, objektas su nakvynėmis ir bendra suma.' },
+          { en: 'Each property has its own card, with its nights and its fee shown next to the fields. Another property is one button away, and the last step lists them all with the total.', lt: 'Kiekvienas objektas turi savo kortelę, kurioje šalia laukelių matyti jo nakvynės ir rinkliava. Kitas objektas pridedamas vienu mygtuku, o paskutiniame žingsnyje jie visi surašyti su bendra suma.' }
+        ]
+      },
+      {
+        img: 'img/palanga/case/form-top.jpg',
+        w: 1600,
+        h: 990,
+        cap: { en: 'New declaration: the period and the owner’s details. All screens show placeholder data.', lt: 'Nauja deklaracija: laikotarpis ir savininko duomenys. Visuose ekranuose rodomi pavyzdiniai duomenys.' }
+      },
+      {
+        img: 'img/palanga/case/form-nights.jpg',
+        w: 1600,
+        h: 1247,
+        cap: { en: 'Nights are counted per property. The total comes last, right above the submit button.', lt: 'Nakvynės skaičiuojamos kiekvienam objektui. Bendra suma yra pabaigoje, prieš pat pateikimo mygtuką.' }
+      },
+      {
+        p: [
+          { en: 'Companies and individuals share the same form. Switching between them changes only the fields that differ, so nobody has to look for the right form first.', lt: 'Įmonės ir fiziniai asmenys naudojasi ta pačia forma. Perjungus pasikeičia tik tie laukeliai, kurie skiriasi, todėl nereikia iš pradžių ieškoti tinkamos formos.' }
+        ]
+      },
+      {
+        pair: [
+          {
+            img: 'img/palanga/case/step2-company.jpg',
+            w: 1160,
+            h: 545,
+            cap: { en: 'Company: name, company code and registered address.', lt: 'Juridinis asmuo: pavadinimas, įmonės kodas ir registracijos adresas.' }
+          },
+          {
+            img: 'img/palanga/case/step2-person.jpg',
+            w: 1160,
+            h: 545,
+            cap: { en: 'Individual: name, surname and personal code are already filled in.', lt: 'Fizinis asmuo: vardas, pavardė ir asmens kodas jau užpildyti.' }
+          }
+        ]
+      },
+      { h2: { en: 'Trade-offs', lt: 'Kompromisai' } },
+      { h3: { en: 'One long page', lt: 'Vienas ilgas puslapis' } },
+      {
+        p: [
+          { en: 'With several properties the form gets long. In return nothing is hidden: the period, the nights and the sum can all be checked on one page before submitting.', lt: 'Kai objektų keli, forma tampa ilga. Užtat niekas nepaslėpta: laikotarpį, nakvynes ir sumą prieš pateikiant galima patikrinti viename puslapyje.' }
+        ]
+      },
+      { h3: { en: 'Official over playful', lt: 'Oficialu, o ne žaisminga' } },
+      {
+        p: [
+          { en: 'The first direction had waves, a sun and a lifebuoy. The final one is calmer: the city’s coat of arms is on every page, and the login opens with the Palanga pier. It is less playful, but it shows at once who the fee goes to.', lt: 'Pirmoji kryptis buvo su bangomis, saule ir gelbėjimosi ratu. Galutinė ramesnė: miesto herbas yra kiekviename puslapyje, o prisijungimo lange matyti Palangos tiltas. Ji ne tokia žaisminga, bet iškart aišku, kam mokama rinkliava.' }
+        ]
+      },
+      {
+        pair: [
+          { img: 'img/palanga/case/old-login.jpg', w: 1600, h: 900, cap: { en: 'Login, an early version.', lt: 'Prisijungimas, ankstesnė versija.' } },
+          { img: 'img/palanga/case/new-login.jpg', w: 1600, h: 900, cap: { en: 'Login, the final version.', lt: 'Prisijungimas, galutinė versija.' } }
+        ]
+      },
+      {
+        pair: [
+          { img: 'img/palanga/case/old-inbox.jpg', w: 1438, h: 899, cap: { en: 'Messages, an early version.', lt: 'Pranešimai, ankstesnė versija.' } },
+          {
+            img: 'img/palanga/case/new-inbox.jpg',
+            w: 1600,
+            h: 1000,
+            cap: { en: 'Messages, the final version. The “tourist fee” in the name became the “local fee”, the term used in the city’s rules.', lt: 'Pranešimai, galutinė versija. Pavadinime „turisto rinkliava“ tapo „vietine rinkliava“, kaip ji vadinama miesto taisyklėse.' }
+          }
+        ]
+      },
+      { h3: { en: 'Larger text', lt: 'Didesnis tekstas' } },
+      {
+        p: [
+          { en: 'I proposed 16 pt for the menu and buttons, and the request was for 18. Larger text takes up more room on every screen, but it makes a form this dense easier to read. The final design uses the larger size.', lt: 'Meniu ir mygtukams siūliau 16 pt, o pageidauta 18. Didesnis tekstas kiekviename ekrane užima daugiau vietos, bet tokią tankią formą su juo lengviau skaityti. Galutiniame dizaine naudojamas didesnis dydis.' }
+        ]
+      },
+      {
+        img: 'img/palanga/case/font-proposed.jpg',
+        w: 1178,
+        h: 254,
+        cap: { en: 'Proposed: a 40 pt title and a 16 pt menu.', lt: 'Siūlyta: 40 pt pavadinimas ir 16 pt meniu.' }
+      },
+      {
+        img: 'img/palanga/case/font-wanted.jpg',
+        w: 1178,
+        h: 254,
+        cap: { en: 'Requested and used: a 48 pt title and an 18 pt menu.', lt: 'Pageidauta ir panaudota: 48 pt pavadinimas ir 18 pt meniu.' }
+      },
+      { h2: { en: 'Details', lt: 'Detalės' } },
+      {
+        p: [
+          { en: 'A declaration goes to the cart straight from the list, so several can be paid for together.', lt: 'Deklaracija į krepšelį įdedama tiesiai iš sąrašo, todėl kelias galima apmokėti kartu.' },
+          { en: 'A new message has a field for the declaration number, so it is clear from the start what it is about.', lt: 'Naujame pranešime yra laukelis deklaracijos numeriui, todėl iškart aišku, apie ką kalbama.' }
+        ]
+      },
+      {
+        img: 'img/palanga/case/list-cart.jpg',
+        w: 1600,
+        h: 1000,
+        cap: { en: 'Declarations: each row has its own cart button, and the badge at the top counts what is waiting to be paid.', lt: 'Deklaracijos: kiekviena eilutė turi savo krepšelio mygtuką, o skaičius viršuje rodo, kiek jų laukia apmokėjimo.' }
+      },
+      {
+        pair: [
+          {
+            img: 'img/palanga/case/newmsg.jpg',
+            w: 1200,
+            h: 680,
+            cap: { en: 'A new message, linked to a declaration.', lt: 'Naujas pranešimas, susietas su deklaracija.' }
+          },
+          {
+            img: 'img/palanga/case/empty.jpg',
+            w: 1200,
+            h: 680,
+            cap: { en: 'An empty list says so, and the add button stays in its place.', lt: 'Tuščias sąrašas taip ir parašo, o pridėjimo mygtukas lieka savo vietoje.' }
+          }
+        ]
+      },
+      {
+        p: [
+          { en: 'Every screen is built from one set of components, which I made from scratch for this portal: menu items, tabs, search, buttons and two colour scales.', lt: 'Visi ekranai sudėti iš vieno komponentų rinkinio, kurį šiam portalui sukūriau nuo nulio: meniu punktai, skirtukai, paieška, mygtukai ir dvi spalvų skalės.' }
+        ]
+      },
+      { img: 'img/palanga/case/comp.jpg', w: 1460, h: 675, cap: { en: 'Components with their states.', lt: 'Komponentai su jų būsenomis.' } },
+      { h2: { en: 'Results', lt: 'Rezultatas' } },
+      {
+        p: [
+          { en: 'The portal went live on 1 March 2025. Companies and individuals who provide accommodation in Palanga now have to declare the nights and pay the fee there.', lt: 'Portalas pradėjo veikti 2025 m. kovo 1 d. Palangoje nakvynę teikiančios įmonės ir fiziniai asmenys dabar turi jame deklaruoti nakvynes ir sumokėti rinkliavą.' },
+          { en: 'People sign in through the government’s e-services gateway and pay through NeoPay. The live login page still follows the design shown here.', lt: 'Prisijungiama per Elektroninius valdžios vartus, o mokama per „NeoPay“. Veikiantis prisijungimo langas ir šiandien atitinka čia parodytą dizainą.' }
+        ]
       }
     ]
   }
